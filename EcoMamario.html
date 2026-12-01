@@ -153,7 +153,7 @@
     border-top: 0.6px solid #dcdcdc;
     padding-top: 2.5px;
     margin-top: 2px;
-    font-size: 8.6pt;
+    font-size: 8.55pt;
     line-height: 1.24;
     flex-shrink: 0;
   }
@@ -166,41 +166,34 @@
     font-size: 8.8pt;
     line-height: 1.24;
   }
-  .fila-flex {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px 14px;
-    margin-bottom: 1.8px;
+
+  .tabla-clinica {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
   }
-  .dato-pegado {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 3px;
+  .tabla-clinica td {
+    border: none;
+    padding: 1.2px 4px 1.2px 0;
+    vertical-align: baseline;
+  }
+  .item-pegado {
     white-space: nowrap;
   }
   .sino-pegado {
     white-space: nowrap;
-    font-size: 8.5pt;
+    font-size: 8.45pt;
+    margin-left: 2px;
   }
-  .senalar-espacio {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
-    flex: 1;
-    min-width: 110px;
-  }
-  .senalar-ancho {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 4px;
-    flex: 1.6;
-    min-width: 150px;
+  .celda-senalar {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .linea-extra {
     margin-top: 1.8px;
     margin-bottom: 1px;
-    font-size: 8.6pt;
+    font-size: 8.55pt;
     line-height: 1.24;
   }
 
@@ -304,28 +297,71 @@
     <!-- ANTECEDENTES -->
     <div class="seccion-bloque" id="antecedentes">
       <div class="titulo-seccion-clinica">Antecedentes</div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Enfermedad previa de las Mamas:</span> <span class="sino-pegado" data-sino="Enfermedad_previa_de_las_Mamas"></span></span>&nbsp;&nbsp;
-        <span class="senalar-ancho"><span>Señalar:</span> <span id="Enfermedad_previa_de_las_Mamas_Senalar"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Mastectomía Previa:</span> <span class="sino-pegado" data-sino="Mastectomia_Previa"></span></span>&nbsp;&nbsp;
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="Mastectomia_Previa_Senalar"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Biopsia:</span> <span class="sino-pegado" data-sino="Biopsia"></span></span>&nbsp;&nbsp;
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="Biopsia_Senalar"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Tumor maligno personal:</span> <span class="sino-pegado" data-sino="Tumor_maligno_personal"></span></span>&nbsp;&nbsp;
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="Tumor_maligno_personal_Senalar"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Familiar:</span> <span class="sino-pegado" data-sino="Tumor_maligno_Familiar"></span></span>&nbsp;&nbsp;
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="Tumor_maligno_Familiar_Senalar"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Anticoncep. Hormonales:</span> <span class="sino-pegado" data-sino="Anticoncep_Hormonales"></span></span>&nbsp;&nbsp;
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="Anticoncep_Hormonales_Senalar"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Lactancia:</span> <span class="sino-pegado" data-sino="Lactancia"></span></span>&nbsp;&nbsp;
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="Lactancia_Senalar"></span></span>
-      </div>
+      <table class="tabla-clinica">
+        <colgroup>
+          <col style="width: 39%;">
+          <col style="width: 21%;">
+          <col style="width: 20%;">
+          <col style="width: 20%;">
+        </colgroup>
+        <tr>
+          <td colspan="2" class="item-pegado">
+            <span>Enfermedad previa de las Mamas:</span>
+            <span class="sino-pegado" data-sino="Enfermedad_previa_de_las_Mamas"></span>
+          </td>
+          <td colspan="2" class="celda-senalar">
+            <span>Señalar:</span> <span id="Enfermedad_previa_de_las_Mamas_Senalar"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Mastectomía Previa:</span>
+            <span class="sino-pegado" data-sino="Mastectomia_Previa"></span>
+          </td>
+          <td class="celda-senalar">
+            <span>Señalar:</span> <span id="Mastectomia_Previa_Senalar"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Biopsia:</span>
+            <span class="sino-pegado" data-sino="Biopsia"></span>
+          </td>
+          <td class="celda-senalar">
+            <span>Señalar:</span> <span id="Biopsia_Senalar"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Tumor maligno personal:</span>
+            <span class="sino-pegado" data-sino="Tumor_maligno_personal"></span>
+          </td>
+          <td class="celda-senalar">
+            <span>Señalar:</span> <span id="Tumor_maligno_personal_Senalar"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Familiar:</span>
+            <span class="sino-pegado" data-sino="Tumor_maligno_Familiar"></span>
+          </td>
+          <td class="celda-senalar">
+            <span>Señalar:</span> <span id="Tumor_maligno_Familiar_Senalar"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Anticoncep. Hormonales:</span>
+            <span class="sino-pegado" data-sino="Anticoncep_Hormonales"></span>
+          </td>
+          <td class="celda-senalar">
+            <span>Señalar:</span> <span id="Anticoncep_Hormonales_Senalar"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Lactancia:</span>
+            <span class="sino-pegado" data-sino="Lactancia"></span>
+          </td>
+          <td class="celda-senalar">
+            <span>Señalar:</span> <span id="Lactancia_Senalar"></span>
+          </td>
+        </tr>
+      </table>
     </div>
 
     <!-- INTRODUCCIÓN SEPARADA DE ANTECEDENTES Y DE MAMA DERECHA -->
@@ -336,72 +372,202 @@
     <!-- MAMA DERECHA -->
     <div class="seccion-bloque">
       <div class="titulo-seccion-clinica">Mama Derecha</div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Predominio de tejido Fibroglandular:</span> <span class="sino-pegado" data-sino="MD_Fibroglandular"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Predominio de tejido Adiposo:</span> <span class="sino-pegado" data-sino="MD_Adiposo"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Cond. Galact. Dilatados:</span> <span class="sino-pegado" data-sino="MD_Cond_Galact"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>LOE:</span> <span class="sino-pegado" data-sino="MD_LOE"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Calcificación:</span> <span class="sino-pegado" data-sino="MD_Calcificacion"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Quiste:</span> <span class="sino-pegado" data-sino="MD_Quiste"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Presencia de Prótesis:</span> <span class="sino-pegado" data-sino="MD_Protesis"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Alteración:</span> <span class="sino-pegado" data-sino="MD_Protesis_Alt"></span></span>&nbsp;&nbsp;
-        <span class="senalar-ancho"><span>Señalar:</span> <span id="MD_Protesis_Alt_Senalar"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Ruptura Intracapsular:</span> <span class="sino-pegado" data-sino="MD_Ruptura_Intra"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Extracap.:</span> <span class="sino-pegado" data-sino="MD_Ruptura_Extra"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Signo de Contractura Capsular:</span> <span class="sino-pegado" data-sino="MD_Contractura"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Trasudado de Silicon:</span> <span class="sino-pegado" data-sino="MD_Trasudado"></span></span>&nbsp;&nbsp;
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="MD_Trasudado_Senalar"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Herniación de la Prótesis:</span> <span class="sino-pegado" data-sino="MD_Herniacion"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Adenopatía Axilar:</span> <span class="sino-pegado" data-sino="MD_Adenopatia"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Patológica:</span> <span class="sino-pegado" data-sino="MD_Adenopatia_Pat"></span></span>&nbsp;&nbsp;
-        <span class="senalar-ancho"><span>Señalar:</span> <span id="MD_Adenopatia_Pat_Senalar"></span></span>
-      </div>
+      <table class="tabla-clinica">
+        <colgroup>
+          <col style="width: 44%;">
+          <col style="width: 56%;">
+        </colgroup>
+        <tr>
+          <td class="item-pegado">
+            <span>Predominio de tejido Fibroglandular:</span>
+            <span class="sino-pegado" data-sino="MD_Fibroglandular"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Predominio de tejido Adiposo:</span>
+            <span class="sino-pegado" data-sino="MD_Adiposo"></span>
+          </td>
+        </tr>
+      </table>
+      <table class="tabla-clinica">
+        <colgroup>
+          <col style="width: 37%;">
+          <col style="width: 17%;">
+          <col style="width: 24%;">
+          <col style="width: 22%;">
+        </colgroup>
+        <tr>
+          <td class="item-pegado">
+            <span>Cond. Galact. Dilatados:</span>
+            <span class="sino-pegado" data-sino="MD_Cond_Galact"></span>
+          </td>
+          <td class="item-pegado">
+            <span>LOE:</span>
+            <span class="sino-pegado" data-sino="MD_LOE"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Calcificación:</span>
+            <span class="sino-pegado" data-sino="MD_Calcificacion"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Quiste:</span>
+            <span class="sino-pegado" data-sino="MD_Quiste"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Presencia de Prótesis:</span>
+            <span class="sino-pegado" data-sino="MD_Protesis"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Alteración:</span>
+            <span class="sino-pegado" data-sino="MD_Protesis_Alt"></span>
+          </td>
+          <td colspan="2" class="celda-senalar">
+            <span>Señalar:</span> <span id="MD_Protesis_Alt_Senalar"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Ruptura Intracapsular:</span>
+            <span class="sino-pegado" data-sino="MD_Ruptura_Intra"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Extracap.:</span>
+            <span class="sino-pegado" data-sino="MD_Ruptura_Extra"></span>
+          </td>
+          <td colspan="2" class="item-pegado">
+            <span>Signo de Contractura Capsular:</span>
+            <span class="sino-pegado" data-sino="MD_Contractura"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Trasudado de Silicon:</span>
+            <span class="sino-pegado" data-sino="MD_Trasudado"></span>
+          </td>
+          <td class="celda-senalar">
+            <span>Señalar:</span> <span id="MD_Trasudado_Senalar"></span>
+          </td>
+          <td colspan="2" class="item-pegado">
+            <span>Herniación de la Prótesis:</span>
+            <span class="sino-pegado" data-sino="MD_Herniacion"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Adenopatía Axilar:</span>
+            <span class="sino-pegado" data-sino="MD_Adenopatia"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Patológica:</span>
+            <span class="sino-pegado" data-sino="MD_Adenopatia_Pat"></span>
+          </td>
+          <td colspan="2" class="celda-senalar">
+            <span>Señalar:</span> <span id="MD_Adenopatia_Pat_Senalar"></span>
+          </td>
+        </tr>
+      </table>
       <div class="linea-extra">Observación: <span id="MD_Observacion"></span></div>
     </div>
 
     <!-- MAMA IZQUIERDA (SEPARADA DE MAMA DERECHA) -->
     <div class="seccion-bloque seccion-separada">
       <div class="titulo-seccion-clinica">Mama Izquierda</div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Predominio de tejido Fibroglandular:</span> <span class="sino-pegado" data-sino="MI_Fibroglandular"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Predominio de tejido Adiposo:</span> <span class="sino-pegado" data-sino="MI_Adiposo"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Cond. Galact. Dilatados:</span> <span class="sino-pegado" data-sino="MI_Cond_Galact"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>LOE:</span> <span class="sino-pegado" data-sino="MI_LOE"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Calcificación:</span> <span class="sino-pegado" data-sino="MI_Calcificacion"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Quiste:</span> <span class="sino-pegado" data-sino="MI_Quiste"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Presencia de Prótesis:</span> <span class="sino-pegado" data-sino="MI_Protesis"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Alteración:</span> <span class="sino-pegado" data-sino="MI_Protesis_Alt"></span></span>&nbsp;&nbsp;
-        <span class="senalar-ancho"><span>Señalar:</span> <span id="MI_Protesis_Alt_Senalar"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Ruptura Intracapsular:</span> <span class="sino-pegado" data-sino="MI_Ruptura_Intra"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Extracap.:</span> <span class="sino-pegado" data-sino="MI_Ruptura_Extra"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Signo de Contractura Capsular:</span> <span class="sino-pegado" data-sino="MI_Contractura"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Trasudado de Silicon:</span> <span class="sino-pegado" data-sino="MI_Trasudado"></span></span>&nbsp;&nbsp;
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="MI_Trasudado_Senalar"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Herniación de la Prótesis:</span> <span class="sino-pegado" data-sino="MI_Herniacion"></span></span>
-      </div>
-      <div class="fila-flex">
-        <span class="dato-pegado"><span>Adenopatía Axilar:</span> <span class="sino-pegado" data-sino="MI_Adenopatia"></span></span>&nbsp;&nbsp;
-        <span class="dato-pegado"><span>Patológica:</span> <span class="sino-pegado" data-sino="MI_Adenopatia_Pat"></span></span>&nbsp;&nbsp;
-        <span class="senalar-ancho"><span>Señalar:</span> <span id="MI_Adenopatia_Pat_Senalar"></span></span>
-      </div>
+      <table class="tabla-clinica">
+        <colgroup>
+          <col style="width: 44%;">
+          <col style="width: 56%;">
+        </colgroup>
+        <tr>
+          <td class="item-pegado">
+            <span>Predominio de tejido Fibroglandular:</span>
+            <span class="sino-pegado" data-sino="MI_Fibroglandular"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Predominio de tejido Adiposo:</span>
+            <span class="sino-pegado" data-sino="MI_Adiposo"></span>
+          </td>
+        </tr>
+      </table>
+      <table class="tabla-clinica">
+        <colgroup>
+          <col style="width: 37%;">
+          <col style="width: 17%;">
+          <col style="width: 24%;">
+          <col style="width: 22%;">
+        </colgroup>
+        <tr>
+          <td class="item-pegado">
+            <span>Cond. Galact. Dilatados:</span>
+            <span class="sino-pegado" data-sino="MI_Cond_Galact"></span>
+          </td>
+          <td class="item-pegado">
+            <span>LOE:</span>
+            <span class="sino-pegado" data-sino="MI_LOE"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Calcificación:</span>
+            <span class="sino-pegado" data-sino="MI_Calcificacion"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Quiste:</span>
+            <span class="sino-pegado" data-sino="MI_Quiste"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Presencia de Prótesis:</span>
+            <span class="sino-pegado" data-sino="MI_Protesis"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Alteración:</span>
+            <span class="sino-pegado" data-sino="MI_Protesis_Alt"></span>
+          </td>
+          <td colspan="2" class="celda-senalar">
+            <span>Señalar:</span> <span id="MI_Protesis_Alt_Senalar"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Ruptura Intracapsular:</span>
+            <span class="sino-pegado" data-sino="MI_Ruptura_Intra"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Extracap.:</span>
+            <span class="sino-pegado" data-sino="MI_Ruptura_Extra"></span>
+          </td>
+          <td colspan="2" class="item-pegado">
+            <span>Signo de Contractura Capsular:</span>
+            <span class="sino-pegado" data-sino="MI_Contractura"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Trasudado de Silicon:</span>
+            <span class="sino-pegado" data-sino="MI_Trasudado"></span>
+          </td>
+          <td class="celda-senalar">
+            <span>Señalar:</span> <span id="MI_Trasudado_Senalar"></span>
+          </td>
+          <td colspan="2" class="item-pegado">
+            <span>Herniación de la Prótesis:</span>
+            <span class="sino-pegado" data-sino="MI_Herniacion"></span>
+          </td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Adenopatía Axilar:</span>
+            <span class="sino-pegado" data-sino="MI_Adenopatia"></span>
+          </td>
+          <td class="item-pegado">
+            <span>Patológica:</span>
+            <span class="sino-pegado" data-sino="MI_Adenopatia_Pat"></span>
+          </td>
+          <td colspan="2" class="celda-senalar">
+            <span>Señalar:</span> <span id="MI_Adenopatia_Pat_Senalar"></span>
+          </td>
+        </tr>
+      </table>
       <div class="linea-extra">Observación: <span id="MI_Observacion"></span></div>
     </div>
 
