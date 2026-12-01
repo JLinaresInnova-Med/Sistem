@@ -21,7 +21,7 @@
   body {
     font-family: 'Montserrat', Arial, sans-serif;
     font-size: 7.7pt;
-    line-height: 1.18;
+    line-height: 1.2;
     color: #111;
     background: #f4f4f4;
     font-weight: normal;
@@ -85,8 +85,8 @@
     display: flex;
     align-items: center;
     border-bottom: 1.4px solid #2c3e50;
-    padding-bottom: 2px;
-    margin-bottom: 3px;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
     flex-shrink: 0;
   }
   .membrete img {
@@ -118,7 +118,7 @@
     text-align: center;
     font-size: 9pt;
     font-weight: bold;
-    margin: 5px 0 6px 0;
+    margin: 8px 0 9px 0;
     text-transform: uppercase;
     letter-spacing: 0.3px;
     color: #222;
@@ -128,17 +128,10 @@
   /* Datos del paciente (etiquetas en negrita) */
   .datos-paciente {
     width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 4px;
+    margin-bottom: 7px;
     font-size: 7.7pt;
-    line-height: 1.24;
+    line-height: 1.25;
     flex-shrink: 0;
-  }
-  .datos-paciente td {
-    border: none;
-    padding: 1.5px 4px 1.5px 0;
-    vertical-align: bottom;
-    white-space: nowrap;
   }
   .label-paciente {
     font-weight: bold;
@@ -148,7 +141,7 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    padding: 1.5px 0;
+    padding: 2px 0;
     flex-wrap: nowrap;
   }
   .dato-inline {
@@ -176,29 +169,21 @@
   .linea-larga {
     min-width: 115px;
   }
-  .linea-relleno-eg {
-    display: inline-block;
-    border-bottom: 0.8px solid #333;
-    flex: 1;
-    min-width: 24px;
-    height: 10px;
-    vertical-align: baseline;
-  }
 
   /* Secciones clínicas - SIN NEGRITAS */
   .seccion-bloque {
     border-top: 0.6px solid #bdbdbd;
-    padding-top: 2.5px;
-    margin-top: 2.5px;
+    padding-top: 5px;
+    margin-top: 7px;
     font-size: 7.65pt;
-    line-height: 1.2;
+    line-height: 1.22;
     flex-shrink: 0;
   }
   .titulo-seccion-clinica {
     text-decoration: underline;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
     font-size: 7.85pt;
-    line-height: 1.15;
+    line-height: 1.18;
   }
 
   .tabla-excel {
@@ -208,7 +193,7 @@
   }
   .tabla-excel td {
     border: none;
-    padding: 1.3px 4px 1.3px 0;
+    padding: 2px 4px 2px 0;
     vertical-align: bottom;
     word-wrap: break-word;
     overflow-wrap: break-word;
@@ -226,7 +211,8 @@
   .bloque-biometria-superior {
     border-top: 0.6px solid #bdbdbd;
     border-bottom: 0.6px solid #bdbdbd;
-    margin-top: 2px;
+    margin-top: 6px;
+    margin-bottom: 2px;
     flex-shrink: 0;
   }
   .tabla-superior {
@@ -235,28 +221,54 @@
     table-layout: fixed;
   }
   .tabla-superior td.col-izq {
-    width: 47%;
+    width: 49%;
     border-right: 0.6px solid #bdbdbd;
-    padding: 2.5px 6px 2.5px 0;
+    padding: 5px 6px 5px 0;
     vertical-align: top;
   }
   .tabla-superior td.col-der {
-    width: 53%;
-    padding: 2.5px 0 2.5px 6px;
+    width: 51%;
+    padding: 5px 0 5px 7px;
     vertical-align: top;
   }
-  .fila-medida-compacta {
+
+  /* Filas de biometría con líneas pegadas y continuas hasta el borde */
+  .fila-medida-pegada {
     display: flex;
     align-items: baseline;
-    gap: 5px;
-    padding: 1.4px 0;
     width: 100%;
+    padding: 2px 0;
   }
-  .grupo-campo-corto {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 2px;
+  .etiqueta-bio {
     white-space: nowrap;
+    margin-right: 2px;
+  }
+  .valor-bio-fijo {
+    display: inline-block;
+    border-bottom: 0.8px solid #333;
+    min-width: 24px;
+    padding: 0 2px 0.5px 2px;
+    line-height: 1.05;
+    white-space: nowrap;
+    margin-right: 6px;
+  }
+  .etiqueta-eg {
+    white-space: nowrap;
+    margin-right: 2px;
+  }
+  .valor-eg-fijo {
+    display: inline-block;
+    border-bottom: 0.8px solid #333;
+    min-width: 22px;
+    padding: 0 2px 0.5px 2px;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .extension-linea-bio {
+    flex: 1;
+    border-bottom: 0.8px solid #333;
+    height: 10px;
+    min-width: 18px;
   }
 
   /* Columna derecha pegada con línea horizontal transparente/blanca */
@@ -265,7 +277,13 @@
     align-items: baseline;
     flex-wrap: wrap;
     gap: 10px;
-    padding: 1.5px 0;
+    padding: 2.2px 0;
+  }
+  .grupo-campo-corto {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    white-space: nowrap;
   }
   .campo-linea-blanca {
     display: inline-block;
@@ -281,15 +299,15 @@
   /* Observaciones finales */
   .bloque-observaciones {
     border-top: 0.6px solid #bdbdbd;
-    padding-top: 3px;
-    margin-top: 3px;
+    padding-top: 5px;
+    margin-top: 8px;
     font-size: 7.7pt;
-    line-height: 1.26;
+    line-height: 1.28;
     flex-shrink: 0;
   }
   .texto-obs-libre {
-    margin-top: 2px;
-    min-height: 20px;
+    margin-top: 3px;
+    min-height: 22px;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
@@ -416,35 +434,47 @@
       <table class="tabla-superior">
         <tr>
           <td class="col-izq">
-            <div class="fila-medida-compacta">
-              <span class="grupo-campo-corto"><span>DBP:</span> <span class="linea-campo linea-corta" id="DBP"></span></span>
-              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="DBP_EG"></span></span>
-              <span class="linea-relleno-eg"></span>
+            <div class="fila-medida-pegada">
+              <span class="etiqueta-bio">DBP:</span>
+              <span class="valor-bio-fijo" id="DBP"></span>
+              <span class="etiqueta-eg">EG:</span>
+              <span class="valor-eg-fijo" id="DBP_EG"></span>
+              <span class="extension-linea-bio"></span>
             </div>
-            <div class="fila-medida-compacta">
-              <span class="grupo-campo-corto"><span>CC:</span> <span class="linea-campo linea-corta" id="CC"></span></span>
-              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="CC_EG"></span></span>
-              <span class="linea-relleno-eg"></span>
+            <div class="fila-medida-pegada">
+              <span class="etiqueta-bio">CC:</span>
+              <span class="valor-bio-fijo" id="CC"></span>
+              <span class="etiqueta-eg">EG:</span>
+              <span class="valor-eg-fijo" id="CC_EG"></span>
+              <span class="extension-linea-bio"></span>
             </div>
-            <div class="fila-medida-compacta">
-              <span class="grupo-campo-corto"><span>CA:</span> <span class="linea-campo linea-corta" id="CA"></span></span>
-              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="CA_EG"></span></span>
-              <span class="linea-relleno-eg"></span>
+            <div class="fila-medida-pegada">
+              <span class="etiqueta-bio">CA:</span>
+              <span class="valor-bio-fijo" id="CA"></span>
+              <span class="etiqueta-eg">EG:</span>
+              <span class="valor-eg-fijo" id="CA_EG"></span>
+              <span class="extension-linea-bio"></span>
             </div>
-            <div class="fila-medida-compacta">
-              <span class="grupo-campo-corto"><span>LF:</span> <span class="linea-campo linea-corta" id="LF"></span></span>
-              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="LF_EG"></span></span>
-              <span class="linea-relleno-eg"></span>
+            <div class="fila-medida-pegada">
+              <span class="etiqueta-bio">LF:</span>
+              <span class="valor-bio-fijo" id="LF"></span>
+              <span class="etiqueta-eg">EG:</span>
+              <span class="valor-eg-fijo" id="LF_EG"></span>
+              <span class="extension-linea-bio"></span>
             </div>
-            <div class="fila-medida-compacta">
-              <span class="grupo-campo-corto"><span>LH:</span> <span class="linea-campo linea-corta" id="LH"></span></span>
-              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="LH_EG"></span></span>
-              <span class="linea-relleno-eg"></span>
+            <div class="fila-medida-pegada">
+              <span class="etiqueta-bio">LH:</span>
+              <span class="valor-bio-fijo" id="LH"></span>
+              <span class="etiqueta-eg">EG:</span>
+              <span class="valor-eg-fijo" id="LH_EG"></span>
+              <span class="extension-linea-bio"></span>
             </div>
-            <div class="fila-medida-compacta">
-              <span class="grupo-campo-corto"><span>TIB:</span> <span class="linea-campo linea-corta" id="TIB"></span></span>
-              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="TIB_EG"></span></span>
-              <span class="linea-relleno-eg"></span>
+            <div class="fila-medida-pegada">
+              <span class="etiqueta-bio">TIB:</span>
+              <span class="valor-bio-fijo" id="TIB"></span>
+              <span class="etiqueta-eg">EG:</span>
+              <span class="valor-eg-fijo" id="TIB_EG"></span>
+              <span class="extension-linea-bio"></span>
             </div>
           </td>
           <td class="col-der">
