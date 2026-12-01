@@ -168,13 +168,21 @@
     line-height: 1.05;
   }
   .linea-corta {
-    min-width: 26px;
+    min-width: 24px;
   }
   .linea-mediana {
     min-width: 66px;
   }
   .linea-larga {
     min-width: 115px;
+  }
+  .linea-relleno-eg {
+    display: inline-block;
+    border-bottom: 0.8px solid #333;
+    flex: 1;
+    min-width: 24px;
+    height: 10px;
+    vertical-align: baseline;
   }
 
   /* Secciones clínicas - SIN NEGRITAS */
@@ -227,48 +235,45 @@
     table-layout: fixed;
   }
   .tabla-superior td.col-izq {
-    width: 45%;
+    width: 47%;
     border-right: 0.6px solid #bdbdbd;
     padding: 2.5px 6px 2.5px 0;
     vertical-align: top;
   }
   .tabla-superior td.col-der {
-    width: 55%;
+    width: 53%;
     padding: 2.5px 0 2.5px 6px;
     vertical-align: top;
   }
-  .fila-medida {
+  .fila-medida-compacta {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 6px;
+    gap: 5px;
     padding: 1.4px 0;
+    width: 100%;
   }
-  .par-medida {
-    display: flex;
+  .grupo-campo-corto {
+    display: inline-flex;
     align-items: baseline;
-    flex: 1;
-    gap: 3px;
-  }
-  .par-eg {
-    display: flex;
-    align-items: baseline;
-    width: 44%;
-    gap: 3px;
+    gap: 2px;
+    white-space: nowrap;
   }
 
-  /* Columna derecha sin líneas en sus campos */
-  .fila-der-item {
+  /* Columna derecha pegada con línea horizontal transparente/blanca */
+  .fila-der-pegada {
     display: flex;
     align-items: baseline;
-    justify-content: space-between;
-    padding: 1.6px 0;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 1.5px 0;
   }
-  .campo-sin-linea {
+  .campo-linea-blanca {
     display: inline-block;
+    border-bottom: 0.8px solid transparent;
     min-width: 18px;
-    padding: 0 2px;
+    padding: 0 2px 0.5px 2px;
+    vertical-align: baseline;
+    line-height: 1.05;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
@@ -411,45 +416,50 @@
       <table class="tabla-superior">
         <tr>
           <td class="col-izq">
-            <div class="fila-medida">
-              <div class="par-medida"><span>DBP:</span> <span class="linea-campo linea-corta" id="DBP"></span></div>
-              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="DBP_EG"></span></div>
+            <div class="fila-medida-compacta">
+              <span class="grupo-campo-corto"><span>DBP:</span> <span class="linea-campo linea-corta" id="DBP"></span></span>
+              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="DBP_EG"></span></span>
+              <span class="linea-relleno-eg"></span>
             </div>
-            <div class="fila-medida">
-              <div class="par-medida"><span>CC:</span> <span class="linea-campo linea-corta" id="CC"></span></div>
-              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="CC_EG"></span></div>
+            <div class="fila-medida-compacta">
+              <span class="grupo-campo-corto"><span>CC:</span> <span class="linea-campo linea-corta" id="CC"></span></span>
+              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="CC_EG"></span></span>
+              <span class="linea-relleno-eg"></span>
             </div>
-            <div class="fila-medida">
-              <div class="par-medida"><span>CA:</span> <span class="linea-campo linea-corta" id="CA"></span></div>
-              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="CA_EG"></span></div>
+            <div class="fila-medida-compacta">
+              <span class="grupo-campo-corto"><span>CA:</span> <span class="linea-campo linea-corta" id="CA"></span></span>
+              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="CA_EG"></span></span>
+              <span class="linea-relleno-eg"></span>
             </div>
-            <div class="fila-medida">
-              <div class="par-medida"><span>LF:</span> <span class="linea-campo linea-corta" id="LF"></span></div>
-              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="LF_EG"></span></div>
+            <div class="fila-medida-compacta">
+              <span class="grupo-campo-corto"><span>LF:</span> <span class="linea-campo linea-corta" id="LF"></span></span>
+              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="LF_EG"></span></span>
+              <span class="linea-relleno-eg"></span>
             </div>
-            <div class="fila-medida">
-              <div class="par-medida"><span>LH:</span> <span class="linea-campo linea-corta" id="LH"></span></div>
-              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="LH_EG"></span></div>
+            <div class="fila-medida-compacta">
+              <span class="grupo-campo-corto"><span>LH:</span> <span class="linea-campo linea-corta" id="LH"></span></span>
+              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="LH_EG"></span></span>
+              <span class="linea-relleno-eg"></span>
             </div>
-            <div class="fila-medida">
-              <div class="par-medida"><span>TIB:</span> <span class="linea-campo linea-corta" id="TIB"></span></div>
-              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="TIB_EG"></span></div>
+            <div class="fila-medida-compacta">
+              <span class="grupo-campo-corto"><span>TIB:</span> <span class="linea-campo linea-corta" id="TIB"></span></span>
+              <span class="grupo-campo-corto"><span>EG:</span> <span class="linea-campo linea-corta" id="TIB_EG"></span></span>
+              <span class="linea-relleno-eg"></span>
             </div>
           </td>
           <td class="col-der">
-            <div class="fila-der-item">
-              <span>Posición: <span class="campo-sin-linea" id="Posicion"></span></span>
+            <div class="fila-der-pegada">
+              <span class="grupo-campo-corto"><span>Posición:</span> <span class="campo-linea-blanca" id="Posicion"></span></span>
             </div>
-            <div class="fila-der-item">
-              <span>Bordes: <span class="campo-sin-linea" id="Bordes"></span></span>
+            <div class="fila-der-pegada">
+              <span class="grupo-campo-corto"><span>Bordes:</span> <span class="campo-linea-blanca" id="Bordes"></span></span>
             </div>
-            <div class="fila-der-item">
-              <span>Embrión o feto: <span class="campo-sin-linea" id="Embrion_o_feto"></span></span>
-              <span>Número: <span class="campo-sin-linea" id="Numero"></span></span>
+            <div class="fila-der-pegada">
+              <span class="grupo-campo-corto"><span>Embrión o feto:</span> <span class="campo-linea-blanca" id="Embrion_o_feto"></span></span>
+              <span class="grupo-campo-corto"><span>Número:</span> <span class="campo-linea-blanca" id="Numero"></span></span>
             </div>
-            <div class="fila-der-item">
-              <span>Vesícula vitelina: <span class="campo-sin-linea" id="Vesicula_vitelina"></span></span>
-              <span>mm</span>
+            <div class="fila-der-pegada">
+              <span class="grupo-campo-corto"><span>Vesícula vitelina:</span> <span class="campo-linea-blanca" id="Vesicula_vitelina"></span> <span>mm</span></span>
             </div>
           </td>
         </tr>
