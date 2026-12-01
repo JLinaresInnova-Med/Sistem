@@ -416,4 +416,43 @@
     let marcaNo = ' ';
 
     if (limpio === 'si' || limpio === 's' || limpio === 'true' || limpio === '1') {
-      marcaSi = '
+      marcaSi = 'X';
+    } else if (limpio === 'no' || limpio === 'n' || limpio === 'false' || limpio === '0') {
+      marcaNo = 'X';
+    }
+
+    contenedor.textContent = `Si:(${marcaSi}) No:(${marcaNo})`;
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const sinoElements = document.querySelectorAll('[data-sino]');
+    sinoElements.forEach(el => renderizarSiNo(el, ''));
+
+    const cleanSearch = window.location.search.replace(/^\?+/, '');
+    const params = new URLSearchParams(cleanSearch);
+
+    const valoresRecibidos = {};
+    params.forEach((value, key) => {
+      const decodedValue = decodeURIComponent(value.replace(/\+/g, ' '));
+      valoresRecibidos[normalizarClave(key)] = decodedValue;
+    });
+
+    sinoElements.forEach(el => {
+      const clave = normalizarClave(el.getAttribute('data-sino'));
+      if (Object.prototype.hasOwnProperty.call(valoresRecibidos, clave)) {
+        renderizarSiNo(el, valoresRecibidos[clave]);
+      }
+    });
+
+    const idElements = document.querySelectorAll('[id]');
+    idElements.forEach(elem => {
+      const clave = normalizarClave(elem.id);
+      if (Object.prototype.hasOwnProperty.call(valoresRecibidos, clave)) {
+        elem.textContent = valoresRecibidos[clave];
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
