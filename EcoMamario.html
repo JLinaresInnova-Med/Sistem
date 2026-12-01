@@ -9,7 +9,7 @@
 <style>
   @page {
     size: letter portrait;
-    margin: 0.3cm 0.58cm;
+    margin: 0.3cm 0.55cm;
   }
 
   * {
@@ -20,7 +20,7 @@
 
   body {
     font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 8.75pt;
+    font-size: 8.7pt;
     line-height: 1.24;
     color: #111;
     background: #f4f4f4;
@@ -32,7 +32,7 @@
     height: 27.94cm;
     margin: 10px auto;
     background: #fff;
-    padding: 0.3cm 0.58cm;
+    padding: 0.3cm 0.55cm;
     box-shadow: 0 0 8px rgba(0,0,0,0.12);
     position: relative;
     display: flex;
@@ -49,7 +49,7 @@
       width: 100%;
       height: 100vh;
       margin: 0;
-      padding: 0.3cm 0.58cm;
+      padding: 0.3cm 0.55cm;
       box-shadow: none;
     }
     .no-print {
@@ -153,7 +153,7 @@
     border-top: 0.6px solid #dcdcdc;
     padding-top: 2.5px;
     margin-top: 2px;
-    font-size: 8.55pt;
+    font-size: 8.5pt;
     line-height: 1.24;
     flex-shrink: 0;
   }
@@ -167,14 +167,15 @@
     line-height: 1.24;
   }
 
-  .tabla-clinica {
+  /* Tabla maestra tipo Excel (sin bordes visibles, columnas alineadas verticalmente) */
+  .tabla-excel {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
   }
-  .tabla-clinica td {
+  .tabla-excel td {
     border: none;
-    padding: 1.2px 4px 1.2px 0;
+    padding: 1.3px 4px 1.3px 0;
     vertical-align: baseline;
   }
   .item-pegado {
@@ -182,7 +183,7 @@
   }
   .sino-pegado {
     white-space: nowrap;
-    font-size: 8.45pt;
+    font-size: 8.4pt;
     margin-left: 2px;
   }
   .celda-senalar {
@@ -193,7 +194,7 @@
   .linea-extra {
     margin-top: 1.8px;
     margin-bottom: 1px;
-    font-size: 8.55pt;
+    font-size: 8.5pt;
     line-height: 1.24;
   }
 
@@ -294,15 +295,15 @@
       </tr>
     </table>
 
-    <!-- ANTECEDENTES -->
+    <!-- ANTECEDENTES (4 COLUMNAS ALINEADAS) -->
     <div class="seccion-bloque" id="antecedentes">
       <div class="titulo-seccion-clinica">Antecedentes</div>
-      <table class="tabla-clinica">
+      <table class="tabla-excel">
         <colgroup>
-          <col style="width: 39%;">
+          <col style="width: 38%;">
+          <col style="width: 19%;">
+          <col style="width: 22%;">
           <col style="width: 21%;">
-          <col style="width: 20%;">
-          <col style="width: 20%;">
         </colgroup>
         <tr>
           <td colspan="2" class="item-pegado">
@@ -369,32 +370,26 @@
       Se realiza Ecosonograma de Mamas, utilizando transductor Lineal 7,5 Mhz, realizando cortes transversales, oblicuos y longitudinales, observándose:
     </div>
 
-    <!-- MAMA DERECHA -->
+    <!-- MAMA DERECHA (UNA SOLA TABLA DE 4 COLUMNAS ALINEADAS) -->
     <div class="seccion-bloque">
       <div class="titulo-seccion-clinica">Mama Derecha</div>
-      <table class="tabla-clinica">
+      <table class="tabla-excel">
         <colgroup>
-          <col style="width: 44%;">
-          <col style="width: 56%;">
+          <col style="width: 39%;">
+          <col style="width: 19%;">
+          <col style="width: 24%;">
+          <col style="width: 18%;">
         </colgroup>
         <tr>
           <td class="item-pegado">
             <span>Predominio de tejido Fibroglandular:</span>
             <span class="sino-pegado" data-sino="MD_Fibroglandular"></span>
           </td>
-          <td class="item-pegado">
+          <td colspan="3" class="item-pegado">
             <span>Predominio de tejido Adiposo:</span>
             <span class="sino-pegado" data-sino="MD_Adiposo"></span>
           </td>
         </tr>
-      </table>
-      <table class="tabla-clinica">
-        <colgroup>
-          <col style="width: 37%;">
-          <col style="width: 17%;">
-          <col style="width: 24%;">
-          <col style="width: 22%;">
-        </colgroup>
         <tr>
           <td class="item-pegado">
             <span>Cond. Galact. Dilatados:</span>
@@ -470,32 +465,26 @@
       <div class="linea-extra">Observación: <span id="MD_Observacion"></span></div>
     </div>
 
-    <!-- MAMA IZQUIERDA (SEPARADA DE MAMA DERECHA) -->
+    <!-- MAMA IZQUIERDA (UNA SOLA TABLA DE 4 COLUMNAS ALINEADAS) -->
     <div class="seccion-bloque seccion-separada">
       <div class="titulo-seccion-clinica">Mama Izquierda</div>
-      <table class="tabla-clinica">
+      <table class="tabla-excel">
         <colgroup>
-          <col style="width: 44%;">
-          <col style="width: 56%;">
+          <col style="width: 39%;">
+          <col style="width: 19%;">
+          <col style="width: 24%;">
+          <col style="width: 18%;">
         </colgroup>
         <tr>
           <td class="item-pegado">
             <span>Predominio de tejido Fibroglandular:</span>
             <span class="sino-pegado" data-sino="MI_Fibroglandular"></span>
           </td>
-          <td class="item-pegado">
+          <td colspan="3" class="item-pegado">
             <span>Predominio de tejido Adiposo:</span>
             <span class="sino-pegado" data-sino="MI_Adiposo"></span>
           </td>
         </tr>
-      </table>
-      <table class="tabla-clinica">
-        <colgroup>
-          <col style="width: 37%;">
-          <col style="width: 17%;">
-          <col style="width: 24%;">
-          <col style="width: 22%;">
-        </colgroup>
         <tr>
           <td class="item-pegado">
             <span>Cond. Galact. Dilatados:</span>
