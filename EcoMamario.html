@@ -9,7 +9,7 @@
 <style>
   @page {
     size: letter portrait;
-    margin: 0.32cm 0.58cm;
+    margin: 0.3cm 0.58cm;
   }
 
   * {
@@ -20,8 +20,8 @@
 
   body {
     font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 8.8pt;
-    line-height: 1.26;
+    font-size: 8.75pt;
+    line-height: 1.24;
     color: #111;
     background: #f4f4f4;
     font-weight: normal;
@@ -32,7 +32,7 @@
     height: 27.94cm;
     margin: 10px auto;
     background: #fff;
-    padding: 0.32cm 0.58cm;
+    padding: 0.3cm 0.58cm;
     box-shadow: 0 0 8px rgba(0,0,0,0.12);
     position: relative;
     display: flex;
@@ -49,7 +49,7 @@
       width: 100%;
       height: 100vh;
       margin: 0;
-      padding: 0.32cm 0.58cm;
+      padding: 0.3cm 0.58cm;
       box-shadow: none;
     }
     .no-print {
@@ -90,7 +90,7 @@
     flex-shrink: 0;
   }
   .membrete img {
-    height: 36px;
+    height: 35px;
     width: auto;
     object-fit: contain;
     margin-right: 10px;
@@ -101,7 +101,7 @@
   }
   .nombre-centro {
     font-family: 'Amsterdam Four', 'Great Vibes', cursive;
-    font-size: 17pt;
+    font-size: 16.8pt;
     color: #1a365d;
     line-height: 1;
     margin-bottom: 2px;
@@ -116,7 +116,7 @@
   /* Título del informe (Única negrita junto con datos del paciente) */
   .titulo-informe {
     text-align: center;
-    font-size: 9.8pt;
+    font-size: 9.7pt;
     font-weight: bold;
     margin: 1px 0 3px 0;
     text-transform: uppercase;
@@ -130,8 +130,8 @@
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 3px;
-    font-size: 9pt;
-    line-height: 1.24;
+    font-size: 8.95pt;
+    line-height: 1.22;
     flex-shrink: 0;
   }
   .datos-paciente td {
@@ -151,27 +151,27 @@
   /* Secciones clínicas - SIN NEGRITAS */
   .seccion-bloque {
     border-top: 0.6px solid #dcdcdc;
-    padding-top: 3px;
+    padding-top: 2.5px;
     margin-top: 2px;
-    font-size: 8.65pt;
-    line-height: 1.26;
+    font-size: 8.6pt;
+    line-height: 1.24;
     flex-shrink: 0;
   }
   .seccion-separada {
-    margin-top: 9px;
+    margin-top: 8px;
   }
   .titulo-seccion-clinica {
     text-decoration: underline;
-    margin-bottom: 2.5px;
-    font-size: 8.85pt;
-    line-height: 1.25;
+    margin-bottom: 2px;
+    font-size: 8.8pt;
+    line-height: 1.24;
   }
   .fila-flex {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 2px 14px;
-    margin-bottom: 2px;
+    margin-bottom: 1.8px;
   }
   .dato-pegado {
     display: inline-flex;
@@ -181,7 +181,7 @@
   }
   .sino-pegado {
     white-space: nowrap;
-    font-size: 8.55pt;
+    font-size: 8.5pt;
   }
   .senalar-espacio {
     display: inline-flex;
@@ -198,32 +198,36 @@
     min-width: 150px;
   }
   .linea-extra {
-    margin-top: 2px;
+    margin-top: 1.8px;
     margin-bottom: 1px;
-    font-size: 8.65pt;
-    line-height: 1.26;
+    font-size: 8.6pt;
+    line-height: 1.24;
   }
 
   /* Separación clara entre Antecedentes, el párrafo introductorio y Mama Derecha */
   .intro-texto {
-    margin-top: 9px;
-    margin-bottom: 7px;
+    margin-top: 8px;
+    margin-bottom: 6px;
     text-align: justify;
-    font-size: 8.75pt;
-    line-height: 1.28;
+    font-size: 8.7pt;
+    line-height: 1.25;
     flex-shrink: 0;
   }
 
+  /* Mayor separación entre Mama Izquierda y Conclusiones/Recomendaciones, y entre ambas líneas */
   .bloque-cierre {
     border-top: 0.6px solid #dcdcdc;
-    padding-top: 3.5px;
-    margin-top: 6px;
-    font-size: 8.85pt;
-    line-height: 1.28;
+    padding-top: 5px;
+    margin-top: 13px;
+    font-size: 8.8pt;
+    line-height: 1.32;
     flex-shrink: 0;
   }
   .linea-cierre {
-    margin-bottom: 2.5px;
+    margin-bottom: 7px;
+  }
+  .linea-cierre:last-child {
+    margin-bottom: 0;
   }
 
   /* Pie de página inamovible */
@@ -232,8 +236,8 @@
     padding-top: 2.5px;
     margin-top: auto;
     text-align: center;
-    font-size: 8.8pt;
-    line-height: 1.15;
+    font-size: 8.75pt;
+    line-height: 1.14;
     flex-shrink: 0;
   }
   .firma-area {
@@ -248,10 +252,10 @@
   .dr-firma-texto {
     font-weight: 600;
     line-height: 1.12;
-    font-size: 8.8pt;
+    font-size: 8.75pt;
   }
   .cedula-firma {
-    font-size: 8.3pt;
+    font-size: 8.25pt;
     color: #333;
     line-height: 1.12;
     margin-bottom: 2px;
@@ -402,9 +406,9 @@
     </div>
 
     <!-- CONCLUSIONES Y RECOMENDACIONES -->
-    <div class="bloque-cierre">
-      <div class="linea-cierre">Conclusiones: <span id="Conclusiones"></span></div>
-      <div class="linea-cierre">Recomendaciones: <span id="Recomendaciones"></span></div>
+    <div class="bloque-cierre" id="bloque-cierre">
+      <div class="linea-cierre" id="fila-conclusiones">Conclusiones: <span id="Conclusiones"></span></div>
+      <div class="linea-cierre" id="fila-recomendaciones">Recomendaciones: <span id="Recomendaciones"></span></div>
     </div>
   </div>
 
@@ -413,7 +417,7 @@
     <div class="firma-area">
       <div class="linea-firma"></div>
       <div class="dr-firma-texto">Dr. Julio A. Linares Vargas</div>
-      <div class="dr-firma-texto" style="font-weight: normal; font-size: 8.3pt;">Ecografista</div>
+      <div class="dr-firma-texto" style="font-weight: normal; font-size: 8.25pt;">Ecografista</div>
       <div class="cedula-firma">C.I. V-12.638.442<br>MPPS/CMEM: 123334</div>
     </div>
     <div class="info-contacto-pie">
@@ -445,6 +449,27 @@
     contenedor.textContent = `Si:(${marcaSi}) No:(${marcaNo})`;
   }
 
+  function actualizarVisibilidadCierre() {
+    const spanConclusiones = document.getElementById('Conclusiones');
+    const filaConclusiones = document.getElementById('fila-conclusiones');
+    const spanRecomendaciones = document.getElementById('Recomendaciones');
+    const filaRecomendaciones = document.getElementById('fila-recomendaciones');
+    const bloqueCierre = document.getElementById('bloque-cierre');
+
+    const tieneConclusiones = spanConclusiones && (spanConclusiones.textContent || '').trim() !== '';
+    const tieneRecomendaciones = spanRecomendaciones && (spanRecomendaciones.textContent || '').trim() !== '';
+
+    if (filaConclusiones) {
+      filaConclusiones.style.display = tieneConclusiones ? '' : 'none';
+    }
+    if (filaRecomendaciones) {
+      filaRecomendaciones.style.display = tieneRecomendaciones ? '' : 'none';
+    }
+    if (bloqueCierre) {
+      bloqueCierre.style.display = (tieneConclusiones || tieneRecomendaciones) ? '' : 'none';
+    }
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     const sinoElements = document.querySelectorAll('[data-sino]');
     sinoElements.forEach(el => renderizarSiNo(el, ''));
@@ -472,6 +497,8 @@
         elem.textContent = valoresRecibidos[clave];
       }
     });
+
+    actualizarVisibilidadCierre();
   });
 </script>
 
