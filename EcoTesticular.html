@@ -154,7 +154,7 @@
     padding-top: 3px;
     margin-top: 2px;
     font-size: 8.55pt;
-    line-height: 1.24;
+    line-height: 1.25;
     flex-shrink: 0;
   }
   .seccion-separada {
@@ -167,16 +167,18 @@
     line-height: 1.22;
   }
 
-  /* Tabla maestra tipo Excel (sin bordes visibles, columnas alineadas verticalmente) */
-  .tabla-excel {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
+  /* Filas limpias sin huecos artificiales */
+  .linea-dato {
+    padding: 1.8px 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
-  .tabla-excel td {
-    border: none;
-    padding: 1.8px 6px 1.8px 0;
-    vertical-align: top;
+  .linea-doble {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 18px;
+    padding: 1.8px 0;
   }
   .item-pegado {
     white-space: nowrap;
@@ -186,15 +188,8 @@
     font-size: 8.45pt;
     margin-left: 2px;
   }
-  .celda-texto {
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-  }
-  .linea-extra {
-    margin-top: 2px;
-    margin-bottom: 1px;
-    font-size: 8.55pt;
-    line-height: 1.24;
+  .texto-pegado {
+    margin-left: 3px;
   }
 
   /* Mayor espacio arriba y abajo del párrafo introductorio para que respire */
@@ -297,21 +292,15 @@
     <!-- ANTECEDENTES -->
     <div class="seccion-bloque" id="antecedentes">
       <div class="titulo-seccion-clinica">Antecedentes</div>
-      <table class="tabla-excel">
-        <colgroup>
-          <col style="width: 34%;">
-          <col style="width: 66%;">
-        </colgroup>
-        <tr>
-          <td class="item-pegado">
-            <span>Síntomas:</span>
-            <span class="sino-pegado" data-sino="Antecedentes_Sintomas"></span>
-          </td>
-          <td class="celda-texto">
-            <span>Señalar:</span> <span id="Antecedentes_Sintomas_Senalar"></span>
-          </td>
-        </tr>
-      </table>
+      <div class="linea-doble">
+        <div class="item-pegado">
+          <span>Síntomas:</span>
+          <span class="sino-pegado" data-sino="Antecedentes_Sintomas"></span>
+        </div>
+        <div>
+          <span>Señalar:</span><span class="texto-pegado" id="Antecedentes_Sintomas_Senalar"></span>
+        </div>
+      </div>
     </div>
 
     <!-- INTRODUCCIÓN -->
@@ -322,57 +311,41 @@
     <!-- TESTÍCULO Y BOLSA ESCROTAL DERECHA -->
     <div class="seccion-bloque">
       <div class="titulo-seccion-clinica">Región Derecha</div>
-      <table class="tabla-excel">
-        <colgroup>
-          <col style="width: 34%;">
-          <col style="width: 66%;">
-        </colgroup>
-        <tr>
-          <td class="item-pegado">Testículo Derecho:</td>
-          <td class="celda-texto"><span id="Testiculo_Derecho"></span></td>
-        </tr>
-        <tr>
-          <td class="item-pegado">Bolsa Escrotal Derecha:</td>
-          <td class="celda-texto"><span id="Bolsa_Escrotal_Derecha"></span></td>
-        </tr>
-        <tr>
-          <td class="item-pegado">
-            <span>Varicocele Derecho:</span>
-            <span class="sino-pegado" data-sino="Varicocele_Derecho"></span>
-          </td>
-          <td class="celda-texto">
-            <span>Otras Alteraciones:</span> <span id="Varicocele_Derecho_Otras_Alteraciones"></span>
-          </td>
-        </tr>
-      </table>
+      <div class="linea-dato">
+        <span>Testículo Derecho:</span><span class="texto-pegado" id="Testiculo_Derecho"></span>
+      </div>
+      <div class="linea-dato">
+        <span>Bolsa Escrotal Derecha:</span><span class="texto-pegado" id="Bolsa_Escrotal_Derecha"></span>
+      </div>
+      <div class="linea-doble">
+        <div class="item-pegado">
+          <span>Varicocele Derecho:</span>
+          <span class="sino-pegado" data-sino="Varicocele_Derecho"></span>
+        </div>
+        <div>
+          <span>Otras Alteraciones:</span><span class="texto-pegado" id="Varicocele_Derecho_Otras_Alteraciones"></span>
+        </div>
+      </div>
     </div>
 
     <!-- TESTÍCULO Y BOLSA ESCROTAL IZQUIERDA -->
     <div class="seccion-bloque seccion-separada">
       <div class="titulo-seccion-clinica">Región Izquierda</div>
-      <table class="tabla-excel">
-        <colgroup>
-          <col style="width: 34%;">
-          <col style="width: 66%;">
-        </colgroup>
-        <tr>
-          <td class="item-pegado">Testículo Izquierdo:</td>
-          <td class="celda-texto"><span id="Testiculo_Izquierdo"></span></td>
-        </tr>
-        <tr>
-          <td class="item-pegado">Bolsa Escrotal Izquierda:</td>
-          <td class="celda-texto"><span id="Bolsa_Escrotal_Izquierda"></span></td>
-        </tr>
-        <tr>
-          <td class="item-pegado">
-            <span>Varicocele Izquierdo:</span>
-            <span class="sino-pegado" data-sino="Varicocele_Izquierdo"></span>
-          </td>
-          <td class="celda-texto">
-            <span>Otras Alteraciones:</span> <span id="Varicocele_Izquierdo_Otras_Alteraciones"></span>
-          </td>
-        </tr>
-      </table>
+      <div class="linea-dato">
+        <span>Testículo Izquierdo:</span><span class="texto-pegado" id="Testiculo_Izquierdo"></span>
+      </div>
+      <div class="linea-dato">
+        <span>Bolsa Escrotal Izquierda:</span><span class="texto-pegado" id="Bolsa_Escrotal_Izquierda"></span>
+      </div>
+      <div class="linea-doble">
+        <div class="item-pegado">
+          <span>Varicocele Izquierdo:</span>
+          <span class="sino-pegado" data-sino="Varicocele_Izquierdo"></span>
+        </div>
+        <div>
+          <span>Otras Alteraciones:</span><span class="texto-pegado" id="Varicocele_Izquierdo_Otras_Alteraciones"></span>
+        </div>
+      </div>
     </div>
 
     <!-- CONCLUSIONES Y RECOMENDACIONES -->
