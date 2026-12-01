@@ -9,7 +9,7 @@
 <style>
   @page {
     size: letter portrait;
-    margin: 0.38cm 0.6cm;
+    margin: 0.32cm 0.58cm;
   }
 
   * {
@@ -20,8 +20,8 @@
 
   body {
     font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 9pt;
-    line-height: 1.12;
+    font-size: 8.8pt;
+    line-height: 1.26;
     color: #111;
     background: #f4f4f4;
     font-weight: normal;
@@ -32,7 +32,7 @@
     height: 27.94cm;
     margin: 10px auto;
     background: #fff;
-    padding: 0.38cm 0.6cm;
+    padding: 0.32cm 0.58cm;
     box-shadow: 0 0 8px rgba(0,0,0,0.12);
     position: relative;
     display: flex;
@@ -49,7 +49,7 @@
       width: 100%;
       height: 100vh;
       margin: 0;
-      padding: 0.38cm 0.6cm;
+      padding: 0.32cm 0.58cm;
       box-shadow: none;
     }
     .no-print {
@@ -85,12 +85,12 @@
     display: flex;
     align-items: center;
     border-bottom: 1.5px solid #2c3e50;
-    padding-bottom: 3px;
-    margin-bottom: 4px;
+    padding-bottom: 2px;
+    margin-bottom: 3px;
     flex-shrink: 0;
   }
   .membrete img {
-    height: 39px;
+    height: 36px;
     width: auto;
     object-fit: contain;
     margin-right: 10px;
@@ -101,13 +101,13 @@
   }
   .nombre-centro {
     font-family: 'Amsterdam Four', 'Great Vibes', cursive;
-    font-size: 18pt;
+    font-size: 17pt;
     color: #1a365d;
     line-height: 1;
     margin-bottom: 2px;
   }
   .servicios-centro {
-    font-size: 7.2pt;
+    font-size: 7pt;
     font-weight: 600;
     color: #444;
     letter-spacing: 0.2px;
@@ -116,9 +116,9 @@
   /* Título del informe (Única negrita junto con datos del paciente) */
   .titulo-informe {
     text-align: center;
-    font-size: 10.2pt;
+    font-size: 9.8pt;
     font-weight: bold;
-    margin: 2px 0 4px 0;
+    margin: 1px 0 3px 0;
     text-transform: uppercase;
     letter-spacing: 0.4px;
     color: #222;
@@ -129,8 +129,9 @@
   .datos-paciente {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 4px;
-    font-size: 9.3pt;
+    margin-bottom: 3px;
+    font-size: 9pt;
+    line-height: 1.24;
     flex-shrink: 0;
   }
   .datos-paciente td {
@@ -150,22 +151,27 @@
   /* Secciones clínicas - SIN NEGRITAS */
   .seccion-bloque {
     border-top: 0.6px solid #dcdcdc;
-    padding-top: 2.5px;
-    margin-top: 2.5px;
-    font-size: 8.85pt;
+    padding-top: 3px;
+    margin-top: 2px;
+    font-size: 8.65pt;
+    line-height: 1.26;
     flex-shrink: 0;
+  }
+  .seccion-separada {
+    margin-top: 9px;
   }
   .titulo-seccion-clinica {
     text-decoration: underline;
-    margin-bottom: 2px;
-    font-size: 9pt;
+    margin-bottom: 2.5px;
+    font-size: 8.85pt;
+    line-height: 1.25;
   }
   .fila-flex {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 2px 10px;
-    margin-bottom: 1.5px;
+    gap: 2px 14px;
+    margin-bottom: 2px;
   }
   .dato-pegado {
     display: inline-flex;
@@ -175,7 +181,7 @@
   }
   .sino-pegado {
     white-space: nowrap;
-    font-size: 8.7pt;
+    font-size: 8.55pt;
   }
   .senalar-espacio {
     display: inline-flex;
@@ -192,39 +198,42 @@
     min-width: 150px;
   }
   .linea-extra {
-    margin-top: 1px;
+    margin-top: 2px;
     margin-bottom: 1px;
-    font-size: 8.85pt;
+    font-size: 8.65pt;
+    line-height: 1.26;
   }
 
-  /* Separación clara entre Antecedentes, el párrafo introductorio y la siguiente línea */
+  /* Separación clara entre Antecedentes, el párrafo introductorio y Mama Derecha */
   .intro-texto {
-    margin-top: 7px;
+    margin-top: 9px;
     margin-bottom: 7px;
     text-align: justify;
-    font-size: 8.9pt;
-    line-height: 1.16;
+    font-size: 8.75pt;
+    line-height: 1.28;
     flex-shrink: 0;
   }
 
   .bloque-cierre {
     border-top: 0.6px solid #dcdcdc;
-    padding-top: 3px;
-    margin-top: 3px;
-    font-size: 9.1pt;
+    padding-top: 3.5px;
+    margin-top: 6px;
+    font-size: 8.85pt;
+    line-height: 1.28;
     flex-shrink: 0;
   }
   .linea-cierre {
-    margin-bottom: 2px;
+    margin-bottom: 2.5px;
   }
 
   /* Pie de página inamovible */
   .pie-pagina {
     border-top: 1px solid #ddd;
-    padding-top: 3px;
+    padding-top: 2.5px;
     margin-top: auto;
     text-align: center;
-    font-size: 9pt;
+    font-size: 8.8pt;
+    line-height: 1.15;
     flex-shrink: 0;
   }
   .firma-area {
@@ -238,19 +247,19 @@
   }
   .dr-firma-texto {
     font-weight: 600;
-    line-height: 1.08;
-    font-size: 9pt;
+    line-height: 1.12;
+    font-size: 8.8pt;
   }
   .cedula-firma {
-    font-size: 8.5pt;
+    font-size: 8.3pt;
     color: #333;
-    line-height: 1.08;
-    margin-bottom: 3px;
+    line-height: 1.12;
+    margin-bottom: 2px;
   }
   .info-contacto-pie {
-    font-size: 7.4pt;
+    font-size: 7.2pt;
     color: #555;
-    line-height: 1.08;
+    line-height: 1.12;
   }
 </style>
 </head>
@@ -292,30 +301,30 @@
     <div class="seccion-bloque" id="antecedentes">
       <div class="titulo-seccion-clinica">Antecedentes</div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Enfermedad previa de las Mamas:</span> <span class="sino-pegado" data-sino="Enfermedad_previa_de_las_Mamas"></span></span>
+        <span class="dato-pegado"><span>Enfermedad previa de las Mamas:</span> <span class="sino-pegado" data-sino="Enfermedad_previa_de_las_Mamas"></span></span>&nbsp;&nbsp;
         <span class="senalar-ancho"><span>Señalar:</span> <span id="Enfermedad_previa_de_las_Mamas_Senalar"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Mastectomía Previa:</span> <span class="sino-pegado" data-sino="Mastectomia_Previa"></span></span>
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="Mastectomia_Previa_Senalar"></span></span>
-        <span class="dato-pegado"><span>Biopsia:</span> <span class="sino-pegado" data-sino="Biopsia"></span></span>
+        <span class="dato-pegado"><span>Mastectomía Previa:</span> <span class="sino-pegado" data-sino="Mastectomia_Previa"></span></span>&nbsp;&nbsp;
+        <span class="senalar-espacio"><span>Señalar:</span> <span id="Mastectomia_Previa_Senalar"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Biopsia:</span> <span class="sino-pegado" data-sino="Biopsia"></span></span>&nbsp;&nbsp;
         <span class="senalar-espacio"><span>Señalar:</span> <span id="Biopsia_Senalar"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Tumor maligno personal:</span> <span class="sino-pegado" data-sino="Tumor_maligno_personal"></span></span>
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="Tumor_maligno_personal_Senalar"></span></span>
-        <span class="dato-pegado"><span>Familiar:</span> <span class="sino-pegado" data-sino="Tumor_maligno_Familiar"></span></span>
+        <span class="dato-pegado"><span>Tumor maligno personal:</span> <span class="sino-pegado" data-sino="Tumor_maligno_personal"></span></span>&nbsp;&nbsp;
+        <span class="senalar-espacio"><span>Señalar:</span> <span id="Tumor_maligno_personal_Senalar"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Familiar:</span> <span class="sino-pegado" data-sino="Tumor_maligno_Familiar"></span></span>&nbsp;&nbsp;
         <span class="senalar-espacio"><span>Señalar:</span> <span id="Tumor_maligno_Familiar_Senalar"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Anticoncep. Hormonales:</span> <span class="sino-pegado" data-sino="Anticoncep_Hormonales"></span></span>
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="Anticoncep_Hormonales_Senalar"></span></span>
-        <span class="dato-pegado"><span>Lactancia:</span> <span class="sino-pegado" data-sino="Lactancia"></span></span>
+        <span class="dato-pegado"><span>Anticoncep. Hormonales:</span> <span class="sino-pegado" data-sino="Anticoncep_Hormonales"></span></span>&nbsp;&nbsp;
+        <span class="senalar-espacio"><span>Señalar:</span> <span id="Anticoncep_Hormonales_Senalar"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Lactancia:</span> <span class="sino-pegado" data-sino="Lactancia"></span></span>&nbsp;&nbsp;
         <span class="senalar-espacio"><span>Señalar:</span> <span id="Lactancia_Senalar"></span></span>
       </div>
     </div>
 
-    <!-- INTRODUCCIÓN SEPARADA DE ANTECEDENTES Y DE LA SIGUIENTE LÍNEA -->
+    <!-- INTRODUCCIÓN SEPARADA DE ANTECEDENTES Y DE MAMA DERECHA -->
     <div class="intro-texto">
       Se realiza Ecosonograma de Mamas, utilizando transductor Lineal 7,5 Mhz, realizando cortes transversales, oblicuos y longitudinales, observándose:
     </div>
@@ -324,69 +333,69 @@
     <div class="seccion-bloque">
       <div class="titulo-seccion-clinica">Mama Derecha</div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Predominio de tejido Fibroglandular:</span> <span class="sino-pegado" data-sino="MD_Fibroglandular"></span></span>
+        <span class="dato-pegado"><span>Predominio de tejido Fibroglandular:</span> <span class="sino-pegado" data-sino="MD_Fibroglandular"></span></span>&nbsp;&nbsp;
         <span class="dato-pegado"><span>Predominio de tejido Adiposo:</span> <span class="sino-pegado" data-sino="MD_Adiposo"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Cond. Galact. Dilatados:</span> <span class="sino-pegado" data-sino="MD_Cond_Galact"></span></span>
-        <span class="dato-pegado"><span>LOE:</span> <span class="sino-pegado" data-sino="MD_LOE"></span></span>
-        <span class="dato-pegado"><span>Calcificación:</span> <span class="sino-pegado" data-sino="MD_Calcificacion"></span></span>
+        <span class="dato-pegado"><span>Cond. Galact. Dilatados:</span> <span class="sino-pegado" data-sino="MD_Cond_Galact"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>LOE:</span> <span class="sino-pegado" data-sino="MD_LOE"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Calcificación:</span> <span class="sino-pegado" data-sino="MD_Calcificacion"></span></span>&nbsp;&nbsp;
         <span class="dato-pegado"><span>Quiste:</span> <span class="sino-pegado" data-sino="MD_Quiste"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Presencia de Prótesis:</span> <span class="sino-pegado" data-sino="MD_Protesis"></span></span>
-        <span class="dato-pegado"><span>Alteración:</span> <span class="sino-pegado" data-sino="MD_Protesis_Alt"></span></span>
+        <span class="dato-pegado"><span>Presencia de Prótesis:</span> <span class="sino-pegado" data-sino="MD_Protesis"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Alteración:</span> <span class="sino-pegado" data-sino="MD_Protesis_Alt"></span></span>&nbsp;&nbsp;
         <span class="senalar-ancho"><span>Señalar:</span> <span id="MD_Protesis_Alt_Senalar"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Ruptura Intracapsular:</span> <span class="sino-pegado" data-sino="MD_Ruptura_Intra"></span></span>
-        <span class="dato-pegado"><span>Extracap.:</span> <span class="sino-pegado" data-sino="MD_Ruptura_Extra"></span></span>
+        <span class="dato-pegado"><span>Ruptura Intracapsular:</span> <span class="sino-pegado" data-sino="MD_Ruptura_Intra"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Extracap.:</span> <span class="sino-pegado" data-sino="MD_Ruptura_Extra"></span></span>&nbsp;&nbsp;
         <span class="dato-pegado"><span>Signo de Contractura Capsular:</span> <span class="sino-pegado" data-sino="MD_Contractura"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Trasudado de Silicon:</span> <span class="sino-pegado" data-sino="MD_Trasudado"></span></span>
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="MD_Trasudado_Senalar"></span></span>
+        <span class="dato-pegado"><span>Trasudado de Silicon:</span> <span class="sino-pegado" data-sino="MD_Trasudado"></span></span>&nbsp;&nbsp;
+        <span class="senalar-espacio"><span>Señalar:</span> <span id="MD_Trasudado_Senalar"></span></span>&nbsp;&nbsp;
         <span class="dato-pegado"><span>Herniación de la Prótesis:</span> <span class="sino-pegado" data-sino="MD_Herniacion"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Adenopatía Axilar:</span> <span class="sino-pegado" data-sino="MD_Adenopatia"></span></span>
-        <span class="dato-pegado"><span>Patológica:</span> <span class="sino-pegado" data-sino="MD_Adenopatia_Pat"></span></span>
+        <span class="dato-pegado"><span>Adenopatía Axilar:</span> <span class="sino-pegado" data-sino="MD_Adenopatia"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Patológica:</span> <span class="sino-pegado" data-sino="MD_Adenopatia_Pat"></span></span>&nbsp;&nbsp;
         <span class="senalar-ancho"><span>Señalar:</span> <span id="MD_Adenopatia_Pat_Senalar"></span></span>
       </div>
       <div class="linea-extra">Observación: <span id="MD_Observacion"></span></div>
     </div>
 
-    <!-- MAMA IZQUIERDA -->
-    <div class="seccion-bloque">
+    <!-- MAMA IZQUIERDA (SEPARADA DE MAMA DERECHA) -->
+    <div class="seccion-bloque seccion-separada">
       <div class="titulo-seccion-clinica">Mama Izquierda</div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Predominio de tejido Fibroglandular:</span> <span class="sino-pegado" data-sino="MI_Fibroglandular"></span></span>
+        <span class="dato-pegado"><span>Predominio de tejido Fibroglandular:</span> <span class="sino-pegado" data-sino="MI_Fibroglandular"></span></span>&nbsp;&nbsp;
         <span class="dato-pegado"><span>Predominio de tejido Adiposo:</span> <span class="sino-pegado" data-sino="MI_Adiposo"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Cond. Galact. Dilatados:</span> <span class="sino-pegado" data-sino="MI_Cond_Galact"></span></span>
-        <span class="dato-pegado"><span>LOE:</span> <span class="sino-pegado" data-sino="MI_LOE"></span></span>
-        <span class="dato-pegado"><span>Calcificación:</span> <span class="sino-pegado" data-sino="MI_Calcificacion"></span></span>
+        <span class="dato-pegado"><span>Cond. Galact. Dilatados:</span> <span class="sino-pegado" data-sino="MI_Cond_Galact"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>LOE:</span> <span class="sino-pegado" data-sino="MI_LOE"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Calcificación:</span> <span class="sino-pegado" data-sino="MI_Calcificacion"></span></span>&nbsp;&nbsp;
         <span class="dato-pegado"><span>Quiste:</span> <span class="sino-pegado" data-sino="MI_Quiste"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Presencia de Prótesis:</span> <span class="sino-pegado" data-sino="MI_Protesis"></span></span>
-        <span class="dato-pegado"><span>Alteración:</span> <span class="sino-pegado" data-sino="MI_Protesis_Alt"></span></span>
+        <span class="dato-pegado"><span>Presencia de Prótesis:</span> <span class="sino-pegado" data-sino="MI_Protesis"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Alteración:</span> <span class="sino-pegado" data-sino="MI_Protesis_Alt"></span></span>&nbsp;&nbsp;
         <span class="senalar-ancho"><span>Señalar:</span> <span id="MI_Protesis_Alt_Senalar"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Ruptura Intracapsular:</span> <span class="sino-pegado" data-sino="MI_Ruptura_Intra"></span></span>
-        <span class="dato-pegado"><span>Extracap.:</span> <span class="sino-pegado" data-sino="MI_Ruptura_Extra"></span></span>
+        <span class="dato-pegado"><span>Ruptura Intracapsular:</span> <span class="sino-pegado" data-sino="MI_Ruptura_Intra"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Extracap.:</span> <span class="sino-pegado" data-sino="MI_Ruptura_Extra"></span></span>&nbsp;&nbsp;
         <span class="dato-pegado"><span>Signo de Contractura Capsular:</span> <span class="sino-pegado" data-sino="MI_Contractura"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Trasudado de Silicon:</span> <span class="sino-pegado" data-sino="MI_Trasudado"></span></span>
-        <span class="senalar-espacio"><span>Señalar:</span> <span id="MI_Trasudado_Senalar"></span></span>
+        <span class="dato-pegado"><span>Trasudado de Silicon:</span> <span class="sino-pegado" data-sino="MI_Trasudado"></span></span>&nbsp;&nbsp;
+        <span class="senalar-espacio"><span>Señalar:</span> <span id="MI_Trasudado_Senalar"></span></span>&nbsp;&nbsp;
         <span class="dato-pegado"><span>Herniación de la Prótesis:</span> <span class="sino-pegado" data-sino="MI_Herniacion"></span></span>
       </div>
       <div class="fila-flex">
-        <span class="dato-pegado"><span>Adenopatía Axilar:</span> <span class="sino-pegado" data-sino="MI_Adenopatia"></span></span>
-        <span class="dato-pegado"><span>Patológica:</span> <span class="sino-pegado" data-sino="MI_Adenopatia_Pat"></span></span>
+        <span class="dato-pegado"><span>Adenopatía Axilar:</span> <span class="sino-pegado" data-sino="MI_Adenopatia"></span></span>&nbsp;&nbsp;
+        <span class="dato-pegado"><span>Patológica:</span> <span class="sino-pegado" data-sino="MI_Adenopatia_Pat"></span></span>&nbsp;&nbsp;
         <span class="senalar-ancho"><span>Señalar:</span> <span id="MI_Adenopatia_Pat_Senalar"></span></span>
       </div>
       <div class="linea-extra">Observación: <span id="MI_Observacion"></span></div>
@@ -404,7 +413,7 @@
     <div class="firma-area">
       <div class="linea-firma"></div>
       <div class="dr-firma-texto">Dr. Julio A. Linares Vargas</div>
-      <div class="dr-firma-texto" style="font-weight: normal; font-size: 8.5pt;">Ecografista</div>
+      <div class="dr-firma-texto" style="font-weight: normal; font-size: 8.3pt;">Ecografista</div>
       <div class="cedula-firma">C.I. V-12.638.442<br>MPPS/CMEM: 123334</div>
     </div>
     <div class="info-contacto-pie">
