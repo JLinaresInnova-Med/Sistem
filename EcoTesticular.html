@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Ecosonográfico Testicular</title>
+<link href="https://fonts.googleapis.com/css2?family=Amsterdam+Four&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.28cm 0.55cm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 8.7pt;
+    line-height: 1.24;
+    color: #111;
+    background: #f4f4f4;
+    font-weight: normal;
+  }
+
+  .hoja {
+    width: 21.59cm;
+    height: 27.94cm;
+    margin: 10px auto;
+    background: #fff;
+    padding: 0.28cm 0.55cm;
+    box-shadow: 0 0 8px rgba(0,0,0,0.12);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .hoja {
+      width: 100%;
+      height: 100vh;
+      margin: 0;
+      padding: 0.28cm 0.55cm;
+      box-shadow: none;
+    }
+    .no-print {
+      display: none !important;
+    }
+  }
+
+  .no-print {
+    text-align: right;
+    width: 21.59cm;
+    margin: 8px auto 0;
+  }
+  .btn-print {
+    background: #1a5276;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    font-size: 9pt;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .contenido-principal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+  }
+
+  /* Membrete con fuente Amsterdam 4 y servicios */
+  .membrete {
+    display: flex;
+    align-items: center;
+    border-bottom: 1.5px solid #2c3e50;
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+    flex-shrink: 0;
+  }
+  .membrete img {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+    margin-right: 10px;
+  }
+  .membrete-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .nombre-centro {
+    font-family: 'Amsterdam Four', 'Great Vibes', cursive;
+    font-size: 16.5pt;
+    color: #1a365d;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .servicios-centro {
+    font-size: 6.9pt;
+    font-weight: 600;
+    color: #444;
+    letter-spacing: 0.2px;
+  }
+
+  /* Título del informe (Única negrita junto con datos del paciente) */
+  .titulo-informe {
+    text-align: center;
+    font-size: 9.6pt;
+    font-weight: bold;
+    margin: 7px 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #222;
+    flex-shrink: 0;
+  }
+
+  /* Datos del paciente sin márgenes ni bordes */
+  .datos-paciente {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 3px;
+    font-size: 8.9pt;
+    line-height: 1.22;
+    flex-shrink: 0;
+  }
+  .datos-paciente td {
+    border: none;
+    padding: 1px 6px 1px 0;
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  .datos-paciente td.col-ancha {
+    white-space: normal;
+    width: 56%;
+  }
+  .label-paciente {
+    font-weight: bold;
+  }
+
+  /* Secciones clínicas - SIN NEGRITAS */
+  .seccion-bloque {
+    border-top: 0.6px solid #dcdcdc;
+    padding-top: 3px;
+    margin-top: 2px;
+    font-size: 8.55pt;
+    line-height: 1.24;
+    flex-shrink: 0;
+  }
+  .seccion-separada {
+    margin-top: 9px;
+  }
+  .titulo-seccion-clinica {
+    text-decoration: underline;
+    margin-bottom: 3px;
+    font-size: 8.8pt;
+    line-height: 1.22;
+  }
+
+  /* Tabla maestra tipo Excel (sin bordes visibles, columnas alineadas verticalmente) */
+  .tabla-excel {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .tabla-excel td {
+    border: none;
+    padding: 1.8px 6px 1.8px 0;
+    vertical-align: top;
+  }
+  .item-pegado {
+    white-space: nowrap;
+  }
+  .sino-pegado {
+    white-space: nowrap;
+    font-size: 8.45pt;
+    margin-left: 2px;
+  }
+  .celda-texto {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .linea-extra {
+    margin-top: 2px;
+    margin-bottom: 1px;
+    font-size: 8.55pt;
+    line-height: 1.24;
+  }
+
+  /* Mayor espacio arriba y abajo del párrafo introductorio para que respire */
+  .intro-texto {
+    margin-top: 12px;
+    margin-bottom: 11px;
+    text-align: justify;
+    font-size: 8.65pt;
+    line-height: 1.26;
+    flex-shrink: 0;
+  }
+
+  /* Mayor separación entre secciones y Conclusiones/Recomendaciones, y entre ambas líneas */
+  .bloque-cierre {
+    border-top: 0.6px solid #dcdcdc;
+    padding-top: 5px;
+    margin-top: 12px;
+    font-size: 8.8pt;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+  .linea-cierre {
+    margin-bottom: 7px;
+  }
+  .linea-cierre:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Pie de página inamovible */
+  .pie-pagina {
+    border-top: 1px solid #ddd;
+    padding-top: 2px;
+    margin-top: auto;
+    text-align: center;
+    font-size: 8.7pt;
+    line-height: 1.12;
+    flex-shrink: 0;
+  }
+  .firma-area {
+    width: 245px;
+    margin: 0 auto;
+  }
+  .linea-firma {
+    border-top: 1px solid #222;
+    padding-top: 1.5px;
+    margin-bottom: 1.5px;
+  }
+  .dr-firma-texto {
+    font-weight: 600;
+    line-height: 1.1;
+    font-size: 8.7pt;
+  }
+  .cedula-firma {
+    font-size: 8.2pt;
+    color: #333;
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+  .info-contacto-pie {
+    font-size: 7.1pt;
+    color: #555;
+    line-height: 1.1;
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <button class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+</div>
+
+<div class="hoja">
+  <div class="contenido-principal">
+    <!-- MEMBRETE CON AMSTERDAM 4 Y SERVICIOS -->
+    <div class="membrete">
+      <img src="https://lh3.googleusercontent.com/d/1i_Cf2OP79eZtsSA82ebbHX009ycBkAfk" alt="Logo Centro Médico Ariyuri">
+      <div class="membrete-info">
+        <div class="nombre-centro">Centro Medico Ariyuri C.A.</div>
+        <div class="servicios-centro">Ginecología y Obstetricia, Ecosonografía, Cirugías, Citologías, Biopsias, control ITS</div>
+      </div>
+    </div>
+
+    <!-- TÍTULO EN NEGRITA -->
+    <div class="titulo-informe">Informe Ecosonográfico Testicular</div>
+
+    <!-- DATOS DEL PACIENTE SIN BORDES (ETIQUETAS EN NEGRITA) -->
+    <table class="datos-paciente">
+      <tr>
+        <td class="col-ancha"><span class="label-paciente">Nombre:</span> <span id="Nombre"></span></td>
+        <td><span class="label-paciente">Fecha:</span> <span id="Fecha"></span></td>
+        <td><span class="label-paciente">Cédula:</span> <span id="Cedula"></span></td>
+      </tr>
+      <tr>
+        <td class="col-ancha"><span class="label-paciente">Motivo de Consulta:</span> <span id="Motivo_de_Consulta"></span></td>
+        <td><span class="label-paciente">Edad:</span> <span id="Edad"></span></td>
+        <td><span class="label-paciente">Sexo:</span> <span id="Sexo"></span></td>
+      </tr>
+    </table>
+
+    <!-- ANTECEDENTES -->
+    <div class="seccion-bloque" id="antecedentes">
+      <div class="titulo-seccion-clinica">Antecedentes</div>
+      <table class="tabla-excel">
+        <colgroup>
+          <col style="width: 34%;">
+          <col style="width: 66%;">
+        </colgroup>
+        <tr>
+          <td class="item-pegado">
+            <span>Síntomas:</span>
+            <span class="sino-pegado" data-sino="Antecedentes_Sintomas"></span>
+          </td>
+          <td class="celda-texto">
+            <span>Señalar:</span> <span id="Antecedentes_Sintomas_Senalar"></span>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- INTRODUCCIÓN -->
+    <div class="intro-texto">
+      Se realiza Ecosonograma Escrotal y Testicular, utilizando transductor Lineal de alta frecuencia, realizando cortes transversales, oblicuos y longitudinales, observándose:
+    </div>
+
+    <!-- TESTÍCULO Y BOLSA ESCROTAL DERECHA -->
+    <div class="seccion-bloque">
+      <div class="titulo-seccion-clinica">Región Derecha</div>
+      <table class="tabla-excel">
+        <colgroup>
+          <col style="width: 34%;">
+          <col style="width: 66%;">
+        </colgroup>
+        <tr>
+          <td class="item-pegado">Testículo Derecho:</td>
+          <td class="celda-texto"><span id="Testiculo_Derecho"></span></td>
+        </tr>
+        <tr>
+          <td class="item-pegado">Bolsa Escrotal Derecha:</td>
+          <td class="celda-texto"><span id="Bolsa_Escrotal_Derecha"></span></td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Varicocele Derecho:</span>
+            <span class="sino-pegado" data-sino="Varicocele_Derecho"></span>
+          </td>
+          <td class="celda-texto">
+            <span>Otras Alteraciones:</span> <span id="Varicocele_Derecho_Otras_Alteraciones"></span>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- TESTÍCULO Y BOLSA ESCROTAL IZQUIERDA -->
+    <div class="seccion-bloque seccion-separada">
+      <div class="titulo-seccion-clinica">Región Izquierda</div>
+      <table class="tabla-excel">
+        <colgroup>
+          <col style="width: 34%;">
+          <col style="width: 66%;">
+        </colgroup>
+        <tr>
+          <td class="item-pegado">Testículo Izquierdo:</td>
+          <td class="celda-texto"><span id="Testiculo_Izquierdo"></span></td>
+        </tr>
+        <tr>
+          <td class="item-pegado">Bolsa Escrotal Izquierda:</td>
+          <td class="celda-texto"><span id="Bolsa_Escrotal_Izquierda"></span></td>
+        </tr>
+        <tr>
+          <td class="item-pegado">
+            <span>Varicocele Izquierdo:</span>
+            <span class="sino-pegado" data-sino="Varicocele_Izquierdo"></span>
+          </td>
+          <td class="celda-texto">
+            <span>Otras Alteraciones:</span> <span id="Varicocele_Izquierdo_Otras_Alteraciones"></span>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- CONCLUSIONES Y RECOMENDACIONES -->
+    <div class="bloque-cierre" id="bloque-cierre">
+      <div class="linea-cierre" id="fila-conclusiones">Conclusiones: <span id="Conclusiones"></span></div>
+      <div class="linea-cierre" id="fila-recomendaciones">Recomendaciones: <span id="Recomendaciones"></span></div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA INAMOVIBLE -->
+  <div class="pie-pagina">
+    <div class="firma-area">
+      <div class="linea-firma"></div>
+      <div class="dr-firma-texto">Dr. Julio A. Linares Vargas</div>
+      <div class="dr-firma-texto" style="font-weight: normal; font-size: 8.2pt;">Ecografista</div>
+      <div class="cedula-firma">C.I. V-12.638.442<br>MPPS/CMEM: 123334</div>
+    </div>
+    <div class="info-contacto-pie">
+      Zona Colonial - Petare &nbsp;|&nbsp; Teléfono: 04166110065
+    </div>
+  </div>
+</div>
+
+<script>
+  function normalizarClave(str) {
+    return (str || '').trim().toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[._\s:]+/g, '');
+  }
+
+  function renderizarSiNo(contenedor, rawVal) {
+    const limpio = (rawVal || '').trim().toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+    let marcaSi = ' ';
+    let marcaNo = ' ';
+
+    if (limpio === 'si' || limpio === 's' || limpio === 'true' || limpio === '1') {
+      marcaSi = 'X';
+    } else if (limpio === 'no' || limpio === 'n' || limpio === 'false' || limpio === '0') {
+      marcaNo = 'X';
+    }
+
+    contenedor.textContent = `Si:(${marcaSi}) No:(${marcaNo})`;
+  }
+
+  function actualizarVisibilidadCierre() {
+    const spanConclusiones = document.getElementById('Conclusiones');
+    const filaConclusiones = document.getElementById('fila-conclusiones');
+    const spanRecomendaciones = document.getElementById('Recomendaciones');
+    const filaRecomendaciones = document.getElementById('fila-recomendaciones');
+    const bloqueCierre = document.getElementById('bloque-cierre');
+
+    const tieneConclusiones = spanConclusiones && (spanConclusiones.textContent || '').trim() !== '';
+    const tieneRecomendaciones = spanRecomendaciones && (spanRecomendaciones.textContent || '').trim() !== '';
+
+    if (filaConclusiones) {
+      filaConclusiones.style.display = tieneConclusiones ? '' : 'none';
+    }
+    if (filaRecomendaciones) {
+      filaRecomendaciones.style.display = tieneRecomendaciones ? '' : 'none';
+    }
+    if (bloqueCierre) {
+      bloqueCierre.style.display = (tieneConclusiones || tieneRecomendaciones) ? '' : 'none';
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const sinoElements = document.querySelectorAll('[data-sino]');
+    sinoElements.forEach(el => renderizarSiNo(el, ''));
+
+    const cleanSearch = window.location.search.replace(/^\?+/, '');
+    const params = new URLSearchParams(cleanSearch);
+
+    const valoresRecibidos = {};
+    params.forEach((value, key) => {
+      const decodedValue = decodeURIComponent(value.replace(/\+/g, ' '));
+      valoresRecibidos[normalizarClave(key)] = decodedValue;
+    });
+
+    sinoElements.forEach(el => {
+      const clave = normalizarClave(el.getAttribute('data-sino'));
+      if (Object.prototype.hasOwnProperty.call(valoresRecibidos, clave)) {
+        renderizarSiNo(el, valoresRecibidos[clave]);
+      }
+    });
+
+    const idElements = document.querySelectorAll('[id]');
+    idElements.forEach(elem => {
+      const clave = normalizarClave(elem.id);
+      if (Object.prototype.hasOwnProperty.call(valoresRecibidos, clave)) {
+        elem.textContent = valoresRecibidos[clave];
+      }
+    });
+
+    actualizarVisibilidadCierre();
+  });
+</script>
+
+</body>
+</html>
