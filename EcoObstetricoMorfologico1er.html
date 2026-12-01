@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe Ecosonográfico Obstétrico Morfológico 1er Trimestre</title>
+<link href="https://fonts.googleapis.com/css2?family=Amsterdam+Four&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.25cm 0.5cm;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 7.7pt;
+    line-height: 1.18;
+    color: #111;
+    background: #f4f4f4;
+    font-weight: normal;
+  }
+
+  .hoja {
+    width: 21.59cm;
+    height: 27.94cm;
+    margin: 8px auto;
+    background: #fff;
+    padding: 0.25cm 0.5cm;
+    box-shadow: 0 0 8px rgba(0,0,0,0.12);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .hoja {
+      width: 100%;
+      height: 100vh;
+      margin: 0;
+      padding: 0.25cm 0.5cm;
+      box-shadow: none;
+    }
+    .no-print {
+      display: none !important;
+    }
+  }
+
+  .no-print {
+    text-align: right;
+    width: 21.59cm;
+    margin: 6px auto 0;
+  }
+  .btn-print {
+    background: #1a5276;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    font-size: 8.8pt;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .contenido-principal {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+  }
+
+  /* Membrete con fuente Amsterdam 4 y servicios */
+  .membrete {
+    display: flex;
+    align-items: center;
+    border-bottom: 1.4px solid #2c3e50;
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+    flex-shrink: 0;
+  }
+  .membrete img {
+    height: 31px;
+    width: auto;
+    object-fit: contain;
+    margin-right: 9px;
+  }
+  .membrete-info {
+    display: flex;
+    flex-direction: column;
+  }
+  .nombre-centro {
+    font-family: 'Amsterdam Four', 'Great Vibes', cursive;
+    font-size: 15.5pt;
+    color: #1a365d;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .servicios-centro {
+    font-size: 6.7pt;
+    font-weight: 600;
+    color: #444;
+    letter-spacing: 0.2px;
+  }
+
+  /* Título del informe (Única negrita junto con datos del paciente) */
+  .titulo-informe {
+    text-align: center;
+    font-size: 9pt;
+    font-weight: bold;
+    margin: 5px 0 6px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #222;
+    flex-shrink: 0;
+  }
+
+  /* Datos del paciente (etiquetas en negrita) */
+  .datos-paciente {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4px;
+    font-size: 7.8pt;
+    line-height: 1.22;
+    flex-shrink: 0;
+  }
+  .datos-paciente td {
+    border: none;
+    padding: 1.5px 4px 1.5px 0;
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  .label-paciente {
+    font-weight: bold;
+  }
+
+  /* Líneas visibles siempre, incluso vacías */
+  .linea-campo {
+    display: inline-block;
+    border-bottom: 0.8px solid #333;
+    min-width: 52px;
+    padding: 0 3px 0.5px 3px;
+    vertical-align: baseline;
+    line-height: 1.05;
+  }
+  .linea-corta {
+    min-width: 34px;
+  }
+  .linea-mediana {
+    min-width: 72px;
+  }
+  .linea-larga {
+    min-width: 120px;
+  }
+  .linea-completa {
+    display: inline-block;
+    border-bottom: 0.8px solid #333;
+    width: 100%;
+    min-height: 13px;
+    padding: 0 3px 0.5px 3px;
+    vertical-align: baseline;
+  }
+
+  /* Secciones clínicas - SIN NEGRITAS */
+  .seccion-bloque {
+    border-top: 0.6px solid #bdbdbd;
+    padding-top: 2.5px;
+    margin-top: 2.5px;
+    font-size: 7.65pt;
+    line-height: 1.2;
+    flex-shrink: 0;
+  }
+  .titulo-seccion-clinica {
+    text-decoration: underline;
+    margin-bottom: 2px;
+    font-size: 7.85pt;
+    line-height: 1.15;
+  }
+
+  .tabla-excel {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .tabla-excel td {
+    border: none;
+    padding: 1.3px 4px 1.3px 0;
+    vertical-align: bottom;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .item-pegado {
+    white-space: nowrap;
+  }
+  .sino-pegado {
+    white-space: nowrap;
+    font-size: 7.55pt;
+    margin-left: 2px;
+  }
+
+  /* Marco superior dividido en dos columnas (Biometría / Posición-Embrión) */
+  .bloque-biometria-superior {
+    border-top: 0.6px solid #bdbdbd;
+    border-bottom: 0.6px solid #bdbdbd;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .tabla-superior {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .tabla-superior td.col-izq {
+    width: 45%;
+    border-right: 0.6px solid #bdbdbd;
+    padding: 2.5px 6px 2.5px 0;
+    vertical-align: top;
+  }
+  .tabla-superior td.col-der {
+    width: 55%;
+    padding: 2.5px 0 2.5px 6px;
+    vertical-align: top;
+  }
+  .fila-medida {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 1.4px 0;
+  }
+  .par-medida {
+    display: flex;
+    align-items: baseline;
+    flex: 1;
+    gap: 3px;
+  }
+  .par-eg {
+    display: flex;
+    align-items: baseline;
+    width: 44%;
+    gap: 3px;
+  }
+
+  .fila-der-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 1.4px 0;
+    gap: 6px;
+  }
+
+  /* Observaciones finales */
+  .bloque-observaciones {
+    border-top: 0.6px solid #bdbdbd;
+    padding-top: 3px;
+    margin-top: 3px;
+    font-size: 7.7pt;
+    line-height: 1.24;
+    flex-shrink: 0;
+  }
+  .texto-obs-libre {
+    margin-top: 2px;
+    margin-bottom: 4px;
+    min-height: 16px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  .linea-cierre-fija {
+    padding: 1.5px 0;
+  }
+
+  /* Pie de página inamovible */
+  .pie-pagina {
+    border-top: 1px solid #ccc;
+    padding-top: 2px;
+    margin-top: auto;
+    text-align: center;
+    font-size: 7.8pt;
+    line-height: 1.1;
+    flex-shrink: 0;
+  }
+  .firma-area {
+    width: 245px;
+    margin: 0 auto;
+  }
+  .linea-firma {
+    border-top: 1px solid #222;
+    padding-top: 1px;
+    margin-bottom: 1px;
+  }
+  .dr-firma-texto {
+    font-weight: 600;
+    line-height: 1.08;
+    font-size: 7.8pt;
+  }
+  .cedula-firma {
+    font-size: 7.3pt;
+    color: #333;
+    line-height: 1.08;
+    margin-bottom: 1.5px;
+  }
+  .info-contacto-pie {
+    font-size: 6.8pt;
+    color: #555;
+    line-height: 1.08;
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <button class="btn-print" onclick="window.print()">Imprimir / Guardar PDF</button>
+</div>
+
+<div class="hoja">
+  <div class="contenido-principal">
+    <!-- MEMBRETE CON AMSTERDAM 4 Y SERVICIOS -->
+    <div class="membrete">
+      <img src="https://lh3.googleusercontent.com/d/1i_Cf2OP79eZtsSA82ebbHX009ycBkAfk" alt="Logo Centro Médico Ariyuri">
+      <div class="membrete-info">
+        <div class="nombre-centro">Centro Medico Ariyuri C.A.</div>
+        <div class="servicios-centro">Ginecología y Obstetricia, Ecosonografía, Cirugías, Citologías, Biopsias, control de ITS</div>
+      </div>
+    </div>
+
+    <!-- TÍTULO EN NEGRITA -->
+    <div class="titulo-informe">Informe Ecosonográfico Obstétrico Morfológico 1er Trimestre</div>
+
+    <!-- DATOS DEL PACIENTE (ETIQUETAS EN NEGRITA) -->
+    <table class="datos-paciente">
+      <tr>
+        <td colspan="2" class="item-pegado">
+          <span class="label-paciente">Tipo de Examen:</span>
+          <span class="sino-pegado" data-tipo-examen="Pelvico">Pélvico:( )</span>
+          <span class="sino-pegado" data-tipo-examen="Transvaginal">Transvaginal:( )</span>
+          <span id="Tipo_de_Examen" style="display:none;"></span>
+        </td>
+        <td style="text-align:right;" class="item-pegado">
+          <span class="label-paciente">Fecha:</span>
+          <span class="linea-campo linea-mediana" id="Fecha"></span>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3" class="item-pegado">
+          <span class="label-paciente">Nombre:</span>
+          <span class="linea-campo" style="min-width: 530px;" id="Nombre"></span>
+        </td>
+      </tr>
+      <tr>
+        <td class="item-pegado">
+          <span class="label-paciente">Gestación:</span>
+          <span class="linea-campo linea-corta" id="Gestacion"></span>
+          <span class="label-paciente" style="margin-left:8px;">Partos:</span>
+          <span class="linea-campo linea-corta" id="Partos"></span>
+          <span class="label-paciente" style="margin-left:8px;">Cesárea:</span>
+          <span class="linea-campo linea-corta" id="Cesarea"></span>
+          <span class="label-paciente" style="margin-left:8px;">Aborto:</span>
+          <span class="linea-campo linea-corta" id="Aborto"></span>
+        </td>
+        <td class="item-pegado">
+          <span class="label-paciente">Edad:</span>
+          <span class="linea-campo linea-corta" id="Edad"></span>
+        </td>
+        <td style="text-align:right;" class="item-pegado">
+          <span class="label-paciente">Cédula:</span>
+          <span class="linea-campo linea-mediana" id="Cedula"></span>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" class="item-pegado">
+          <span class="label-paciente">FUM:</span>
+          <span class="linea-campo linea-mediana" id="FUM"></span>
+        </td>
+        <td style="text-align:right;" class="item-pegado">
+          <span class="label-paciente">FPP:</span>
+          <span class="linea-campo linea-mediana" id="FPP"></span>
+        </td>
+      </tr>
+    </table>
+
+    <!-- BLOQUE SUPERIOR: BIOMETRÍA FETAL (IZQUIERDA) Y POSICIÓN / EMBRIÓN (DERECHA) -->
+    <div class="bloque-biometria-superior">
+      <table class="tabla-superior">
+        <tr>
+          <td class="col-izq">
+            <div class="fila-medida">
+              <div class="par-medida"><span>DBP:</span> <span class="linea-campo linea-corta" id="DBP"></span></div>
+              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="DBP_EG"></span></div>
+            </div>
+            <div class="fila-medida">
+              <div class="par-medida"><span>CC:</span> <span class="linea-campo linea-corta" id="CC"></span></div>
+              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="CC_EG"></span></div>
+            </div>
+            <div class="fila-medida">
+              <div class="par-medida"><span>CA:</span> <span class="linea-campo linea-corta" id="CA"></span></div>
+              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="CA_EG"></span></div>
+            </div>
+            <div class="fila-medida">
+              <div class="par-medida"><span>LF:</span> <span class="linea-campo linea-corta" id="LF"></span></div>
+              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="LF_EG"></span></div>
+            </div>
+            <div class="fila-medida">
+              <div class="par-medida"><span>LH:</span> <span class="linea-campo linea-corta" id="LH"></span></div>
+              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="LH_EG"></span></div>
+            </div>
+            <div class="fila-medida">
+              <div class="par-medida"><span>TIB:</span> <span class="linea-campo linea-corta" id="TIB"></span></div>
+              <div class="par-eg"><span>EG:</span> <span class="linea-campo linea-corta" id="TIB_EG"></span></div>
+            </div>
+          </td>
+          <td class="col-der">
+            <div class="fila-der-item">
+              <span>Posición:</span>
+              <span class="linea-campo linea-larga" id="Posicion"></span>
+            </div>
+            <div class="fila-der-item">
+              <span>Bordes:</span>
+              <span class="linea-campo linea-larga" id="Bordes"></span>
+            </div>
+            <div class="fila-der-item">
+              <span>Embrión o feto:</span>
+              <span class="linea-campo linea-mediana" id="Embrion_o_feto"></span>
+              <span>Número:</span>
+              <span class="linea-campo linea-corta" id="Numero"></span>
+            </div>
+            <div class="fila-der-item">
+              <span>Vesícula vitelina:</span>
+              <span class="linea-campo linea-mediana" id="Vesicula_vitelina"></span>
+              <span>mm</span>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- DATOS MORFOLÓGICOS -->
+    <div class="seccion-bloque">
+      <div class="titulo-seccion-clinica">Datos Morfológicos</div>
+      <table class="tabla-excel">
+        <colgroup>
+          <col style="width: 50%;">
+          <col style="width: 50%;">
+        </colgroup>
+        <tr>
+          <td><span>Polo cefálico:</span> <span class="linea-campo linea-larga" id="Polo_cefalico"></span></td>
+          <td><span>Estómago:</span> <span class="linea-campo linea-larga" id="Estomago"></span></td>
+        </tr>
+        <tr>
+          <td><span>Corazón:</span> <span class="linea-campo linea-larga" id="Corazon"></span></td>
+          <td><span>Cordón umbilical:</span> <span class="linea-campo linea-larga" id="Cordon_umbilical"></span></td>
+        </tr>
+        <tr>
+          <td><span>Extremidades:</span> <span class="linea-campo linea-larga" id="Extremidades"></span></td>
+          <td><span>Vejiga:</span> <span class="linea-campo linea-larga" id="Vejiga"></span></td>
+        </tr>
+        <tr>
+          <td><span>Pared abdominal:</span> <span class="linea-campo linea-larga" id="Pared_abdominal"></span></td>
+          <td><span>Observación Morfológica:</span> <span class="linea-campo linea-mediana" id="Observacion_Morfologica"></span></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- MARCADORES ECOGRÁFICOS DE CROMOSOMOPATÍAS -->
+    <div class="seccion-bloque">
+      <div class="titulo-seccion-clinica">Marcadores Ecográficos de Cromosomopatías</div>
+      <table class="tabla-excel">
+        <colgroup>
+          <col style="width: 48%;">
+          <col style="width: 52%;">
+        </colgroup>
+        <tr>
+          <td>
+            <span>Translucencia Nucal:</span>
+            <span class="linea-campo linea-corta" id="Translucencia_Nucal"></span>
+            <span>mm (</span><span class="linea-campo" style="min-width:20px;"></span><span>)</span>
+          </td>
+          <td>
+            <span>Translucencia Intracraneana:</span>
+            <span class="linea-campo linea-mediana" id="Translucencia_Intracraneana"></span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span>Hueso Nasal:</span>
+            <span class="linea-campo linea-larga" id="Hueso_Nasal"></span>
+          </td>
+          <td>
+            <span>Ducto Venoso Aranzio:</span>
+            <span class="linea-campo linea-mediana" id="Ducto_Venoso_Aranzio"></span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span>Triángulo retronasal:</span>
+            <span class="linea-campo linea-mediana" id="Triangulo_retronasal"></span>
+          </td>
+          <td>
+            <span>Longitud del maxilar superior:</span>
+            <span class="linea-campo linea-corta" id="Longitud_del_maxilar_superior"></span>
+            <span>mm</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span>Triángulo Frontomaxilar:</span>
+            <span class="linea-campo linea-mediana" id="Triangulo_Frontomaxilar"></span>
+          </td>
+          <td>
+            <span>FCF:</span>
+            <span class="linea-campo linea-corta" id="FCF"></span>
+            <span>lpm</span>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <span>GAP mandibular:</span>
+            <span class="linea-campo linea-mediana" id="GAP_mandibular"></span>
+          </td>
+          <td>
+            <span>Regurgitación Tricúspide:</span>
+            <span class="linea-campo linea-corta" id="Regurgitacion_Tricuspide"></span>
+            <span>mm</span>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- DATOS DOPPLER -->
+    <div class="seccion-bloque">
+      <div class="titulo-seccion-clinica">Datos Doppler</div>
+      <table class="tabla-excel">
+        <colgroup>
+          <col style="width: 30%;">
+          <col style="width: 25%;">
+          <col style="width: 45%;">
+        </colgroup>
+        <tr>
+          <td><span>Doppler IP:</span> <span class="linea-campo linea-corta" id="Doppler_IP"></span></td>
+          <td><span>IR:</span> <span class="linea-campo linea-corta" id="Doppler_IR"></span></td>
+          <td><span>IP promedio /percentil:</span> <span class="linea-campo linea-mediana" id="IP_promedio_o_percentil"></span></td>
+        </tr>
+        <tr>
+          <td colspan="2"><span>Arteria Uterina Derecha:</span> <span class="linea-campo linea-mediana" id="Arteria_Uterina_Derecha"></span></td>
+          <td><span>Arteria Uterina Izquierda:</span> <span class="linea-campo linea-mediana" id="Arteria_Uterina_Izquierda"></span></td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- OBSERVACIONES (SIN NOTA INTERNA NI PDF) -->
+    <div class="bloque-observaciones" id="bloque-observaciones">
+      <div class="titulo-seccion-clinica">Observaciones</div>
+      <div class="texto-obs-libre" id="Observaciones"></div>
+      <div class="linea-cierre-fija">
+        Embarazo de <span class="linea-campo linea-corta"></span> semanas <span class="linea-campo linea-corta"></span> días por <span class="linea-campo linea-mediana"></span>
+      </div>
+      <div class="linea-cierre-fija">
+        Vitalidad fetal <span class="linea-campo linea-mediana"></span>
+      </div>
+      <div class="linea-cierre-fija">
+        Marcadores ecográficos de cromosomopatías del I trimestre <span class="linea-campo linea-mediana"></span> para riesgo de aneuploidías
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA INAMOVIBLE -->
+  <div class="pie-pagina">
+    <div class="firma-area">
+      <div class="linea-firma"></div>
+      <div class="dr-firma-texto">Dr. Julio A. Linares Vargas</div>
+      <div class="dr-firma-texto" style="font-weight: normal; font-size: 7.3pt;">Especialista en Ginecología y Obstetricia<br>Ecografista</div>
+      <div class="cedula-firma">C.I. V-12.638.442<br>MPPS/CMEM: 123334</div>
+    </div>
+    <div class="info-contacto-pie">
+      Zona Colonial - Petare &nbsp;|&nbsp; Teléfono: 04166110065
+    </div>
+  </div>
+</div>
+
+<script>
+  function normalizarClave(str) {
+    return (str || '').trim().toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[._\s:/-]+/g, '');
+  }
+
+  function actualizarTipoExamen(valor) {
+    const limpio = (valor || '').trim().toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const elPelvico = document.querySelector('[data-tipo-examen="Pelvico"]');
+    const elTransvaginal = document.querySelector('[data-tipo-examen="Transvaginal"]');
+
+    if (elPelvico) {
+      elPelvico.textContent = limpio.includes('pelv') ? 'Pélvico:(X)' : 'Pélvico:( )';
+    }
+    if (elTransvaginal) {
+      elTransvaginal.textContent = limpio.includes('transvag') ? 'Transvaginal:(X)' : 'Transvaginal:( )';
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const cleanSearch = window.location.search.replace(/^\?+/, '');
+    const params = new URLSearchParams(cleanSearch);
+
+    const valoresRecibidos = {};
+    params.forEach((value, key) => {
+      const decodedValue = decodeURIComponent(value.replace(/\+/g, ' '));
+      valoresRecibidos[normalizarClave(key)] = decodedValue;
+    });
+
+    const idElements = document.querySelectorAll('[id]');
+    idElements.forEach(elem => {
+      const clave = normalizarClave(elem.id);
+      if (Object.prototype.hasOwnProperty.call(valoresRecibidos, clave)) {
+        elem.textContent = valoresRecibidos[clave];
+      }
+    });
+
+    if (Object.prototype.hasOwnProperty.call(valoresRecibidos, 'tipodeexamen')) {
+      actualizarTipoExamen(valoresRecibidos['tipodeexamen']);
+    }
+
+    const spanObs = document.getElementById('Observaciones');
+    const bloqueObs = document.getElementById('bloque-observaciones');
+    if (bloqueObs && spanObs) {
+      const tieneTexto = (spanObs.textContent || '').trim() !== '';
+      const tieneParamObs = Object.prototype.hasOwnProperty.call(valoresRecibidos, 'observaciones');
+      if (!tieneTexto && !tieneParamObs) {
+        bloqueObs.style.display = 'none';
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
