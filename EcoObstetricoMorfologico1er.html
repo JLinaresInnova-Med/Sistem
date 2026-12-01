@@ -130,8 +130,8 @@
     width: 100%;
     border-collapse: collapse;
     margin-bottom: 4px;
-    font-size: 7.8pt;
-    line-height: 1.22;
+    font-size: 7.7pt;
+    line-height: 1.24;
     flex-shrink: 0;
   }
   .datos-paciente td {
@@ -143,32 +143,38 @@
   .label-paciente {
     font-weight: bold;
   }
+  .fila-datos-unida {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 1.5px 0;
+    flex-wrap: nowrap;
+  }
+  .dato-inline {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    white-space: nowrap;
+  }
 
   /* Líneas visibles siempre, incluso vacías */
   .linea-campo {
     display: inline-block;
     border-bottom: 0.8px solid #333;
-    min-width: 52px;
+    min-width: 46px;
     padding: 0 3px 0.5px 3px;
     vertical-align: baseline;
     line-height: 1.05;
   }
   .linea-corta {
-    min-width: 34px;
+    min-width: 26px;
   }
   .linea-mediana {
-    min-width: 72px;
+    min-width: 66px;
   }
   .linea-larga {
-    min-width: 120px;
-  }
-  .linea-completa {
-    display: inline-block;
-    border-bottom: 0.8px solid #333;
-    width: 100%;
-    min-height: 13px;
-    padding: 0 3px 0.5px 3px;
-    vertical-align: baseline;
+    min-width: 115px;
   }
 
   /* Secciones clínicas - SIN NEGRITAS */
@@ -251,12 +257,20 @@
     gap: 3px;
   }
 
+  /* Columna derecha sin líneas en sus campos */
   .fila-der-item {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    padding: 1.4px 0;
+    padding: 1.6px 0;
     gap: 6px;
+  }
+  .campo-sin-linea {
+    display: inline-block;
+    min-width: 18px;
+    padding: 0 2px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
 
   /* Observaciones finales */
@@ -265,18 +279,14 @@
     padding-top: 3px;
     margin-top: 3px;
     font-size: 7.7pt;
-    line-height: 1.24;
+    line-height: 1.26;
     flex-shrink: 0;
   }
   .texto-obs-libre {
     margin-top: 2px;
-    margin-bottom: 4px;
-    min-height: 16px;
+    min-height: 20px;
     word-wrap: break-word;
     overflow-wrap: break-word;
-  }
-  .linea-cierre-fija {
-    padding: 1.5px 0;
   }
 
   /* Pie de página inamovible */
@@ -337,56 +347,64 @@
     <div class="titulo-informe">Informe Ecosonográfico Obstétrico Morfológico 1er Trimestre</div>
 
     <!-- DATOS DEL PACIENTE (ETIQUETAS EN NEGRITA) -->
-    <table class="datos-paciente">
-      <tr>
-        <td colspan="2" class="item-pegado">
+    <div class="datos-paciente">
+      <div class="fila-datos-unida">
+        <span class="item-pegado">
           <span class="label-paciente">Tipo de Examen:</span>
           <span class="sino-pegado" data-tipo-examen="Pelvico">Pélvico:( )</span>
           <span class="sino-pegado" data-tipo-examen="Transvaginal">Transvaginal:( )</span>
           <span id="Tipo_de_Examen" style="display:none;"></span>
-        </td>
-        <td style="text-align:right;" class="item-pegado">
+        </span>
+        <span class="dato-inline">
           <span class="label-paciente">Fecha:</span>
           <span class="linea-campo linea-mediana" id="Fecha"></span>
-        </td>
-      </tr>
-      <tr>
-        <td colspan="3" class="item-pegado">
+        </span>
+      </div>
+
+      <!-- Línea 1: Nombre, Cédula y Edad -->
+      <div class="fila-datos-unida">
+        <span class="dato-inline" style="flex: 1;">
           <span class="label-paciente">Nombre:</span>
-          <span class="linea-campo" style="min-width: 530px;" id="Nombre"></span>
-        </td>
-      </tr>
-      <tr>
-        <td class="item-pegado">
-          <span class="label-paciente">Gestación:</span>
-          <span class="linea-campo linea-corta" id="Gestacion"></span>
-          <span class="label-paciente" style="margin-left:8px;">Partos:</span>
-          <span class="linea-campo linea-corta" id="Partos"></span>
-          <span class="label-paciente" style="margin-left:8px;">Cesárea:</span>
-          <span class="linea-campo linea-corta" id="Cesarea"></span>
-          <span class="label-paciente" style="margin-left:8px;">Aborto:</span>
-          <span class="linea-campo linea-corta" id="Aborto"></span>
-        </td>
-        <td class="item-pegado">
-          <span class="label-paciente">Edad:</span>
-          <span class="linea-campo linea-corta" id="Edad"></span>
-        </td>
-        <td style="text-align:right;" class="item-pegado">
+          <span class="linea-campo" style="flex: 1; min-width: 140px;" id="Nombre"></span>
+        </span>
+        <span class="dato-inline">
           <span class="label-paciente">Cédula:</span>
           <span class="linea-campo linea-mediana" id="Cedula"></span>
-        </td>
-      </tr>
-      <tr>
-        <td colspan="2" class="item-pegado">
+        </span>
+        <span class="dato-inline">
+          <span class="label-paciente">Edad:</span>
+          <span class="linea-campo linea-corta" id="Edad"></span>
+        </span>
+      </div>
+
+      <!-- Línea 2: Gestación, Parto, Cesárea, Aborto, FUM y FPP -->
+      <div class="fila-datos-unida">
+        <span class="dato-inline">
+          <span class="label-paciente">Gestación:</span>
+          <span class="linea-campo linea-corta" id="Gestacion"></span>
+        </span>
+        <span class="dato-inline">
+          <span class="label-paciente">Parto:</span>
+          <span class="linea-campo linea-corta" id="Partos"></span>
+        </span>
+        <span class="dato-inline">
+          <span class="label-paciente">Cesárea:</span>
+          <span class="linea-campo linea-corta" id="Cesarea"></span>
+        </span>
+        <span class="dato-inline">
+          <span class="label-paciente">Aborto:</span>
+          <span class="linea-campo linea-corta" id="Aborto"></span>
+        </span>
+        <span class="dato-inline">
           <span class="label-paciente">FUM:</span>
-          <span class="linea-campo linea-mediana" id="FUM"></span>
-        </td>
-        <td style="text-align:right;" class="item-pegado">
+          <span class="linea-campo linea-corta" style="min-width: 56px;" id="FUM"></span>
+        </span>
+        <span class="dato-inline">
           <span class="label-paciente">FPP:</span>
-          <span class="linea-campo linea-mediana" id="FPP"></span>
-        </td>
-      </tr>
-    </table>
+          <span class="linea-campo linea-corta" style="min-width: 56px;" id="FPP"></span>
+        </span>
+      </div>
+    </div>
 
     <!-- BLOQUE SUPERIOR: BIOMETRÍA FETAL (IZQUIERDA) Y POSICIÓN / EMBRIÓN (DERECHA) -->
     <div class="bloque-biometria-superior">
@@ -420,22 +438,17 @@
           </td>
           <td class="col-der">
             <div class="fila-der-item">
-              <span>Posición:</span>
-              <span class="linea-campo linea-larga" id="Posicion"></span>
+              <span>Posición: <span class="campo-sin-linea" id="Posicion"></span></span>
             </div>
             <div class="fila-der-item">
-              <span>Bordes:</span>
-              <span class="linea-campo linea-larga" id="Bordes"></span>
+              <span>Bordes: <span class="campo-sin-linea" id="Bordes"></span></span>
             </div>
             <div class="fila-der-item">
-              <span>Embrión o feto:</span>
-              <span class="linea-campo linea-mediana" id="Embrion_o_feto"></span>
-              <span>Número:</span>
-              <span class="linea-campo linea-corta" id="Numero"></span>
+              <span>Embrión o feto: <span class="campo-sin-linea" id="Embrion_o_feto"></span></span>
+              <span>Número: <span class="campo-sin-linea" id="Numero"></span></span>
             </div>
             <div class="fila-der-item">
-              <span>Vesícula vitelina:</span>
-              <span class="linea-campo linea-mediana" id="Vesicula_vitelina"></span>
+              <span>Vesícula vitelina: <span class="campo-sin-linea" id="Vesicula_vitelina"></span></span>
               <span>mm</span>
             </div>
           </td>
@@ -556,19 +569,10 @@
       </table>
     </div>
 
-    <!-- OBSERVACIONES (SIN NOTA INTERNA NI PDF) -->
+    <!-- OBSERVACIONES -->
     <div class="bloque-observaciones" id="bloque-observaciones">
       <div class="titulo-seccion-clinica">Observaciones</div>
       <div class="texto-obs-libre" id="Observaciones"></div>
-      <div class="linea-cierre-fija">
-        Embarazo de <span class="linea-campo linea-corta"></span> semanas <span class="linea-campo linea-corta"></span> días por <span class="linea-campo linea-mediana"></span>
-      </div>
-      <div class="linea-cierre-fija">
-        Vitalidad fetal <span class="linea-campo linea-mediana"></span>
-      </div>
-      <div class="linea-cierre-fija">
-        Marcadores ecográficos de cromosomopatías del I trimestre <span class="linea-campo linea-mediana"></span> para riesgo de aneuploidías
-      </div>
     </div>
   </div>
 
