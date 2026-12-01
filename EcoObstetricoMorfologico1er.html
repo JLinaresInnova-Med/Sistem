@@ -232,7 +232,7 @@
     vertical-align: top;
   }
 
-  /* Filas de biometría: medida + EG pegados y línea continua sin cortes */
+  /* Filas de biometría: línea continua única desde el valor de EG hasta el borde */
   .fila-medida-continua {
     display: flex;
     align-items: flex-end;
@@ -256,8 +256,15 @@
     white-space: nowrap;
     margin-right: 2px;
   }
+  .tramo-eg-continuo {
+    display: flex;
+    align-items: flex-end;
+    flex: 1;
+    min-width: 0;
+  }
   .valor-eg-fijo {
     display: inline-block;
+    border-bottom: 0.8px solid #333;
     min-width: 18px;
     padding: 0 3px 0.5px 2px;
     line-height: 1.05;
@@ -267,7 +274,7 @@
     flex: 1;
     border-bottom: 0.8px solid #333;
     height: 1px;
-    min-width: 24px;
+    min-width: 12px;
     align-self: flex-end;
   }
 
@@ -438,43 +445,55 @@
               <span class="etiqueta-bio">DBP:</span>
               <span class="valor-bio-fijo" id="DBP"></span>
               <span class="etiqueta-eg">EG:</span>
-              <span class="valor-eg-fijo" id="DBP_EG"></span>
-              <span class="extension-linea-bio"></span>
+              <span class="tramo-eg-continuo">
+                <span class="valor-eg-fijo" id="DBP_EG"></span>
+                <span class="extension-linea-bio"></span>
+              </span>
             </div>
             <div class="fila-medida-continua">
               <span class="etiqueta-bio">CC:</span>
               <span class="valor-bio-fijo" id="CC"></span>
               <span class="etiqueta-eg">EG:</span>
-              <span class="valor-eg-fijo" id="CC_EG"></span>
-              <span class="extension-linea-bio"></span>
+              <span class="tramo-eg-continuo">
+                <span class="valor-eg-fijo" id="CC_EG"></span>
+                <span class="extension-linea-bio"></span>
+              </span>
             </div>
             <div class="fila-medida-continua">
               <span class="etiqueta-bio">CA:</span>
               <span class="valor-bio-fijo" id="CA"></span>
               <span class="etiqueta-eg">EG:</span>
-              <span class="valor-eg-fijo" id="CA_EG"></span>
-              <span class="extension-linea-bio"></span>
+              <span class="tramo-eg-continuo">
+                <span class="valor-eg-fijo" id="CA_EG"></span>
+                <span class="extension-linea-bio"></span>
+              </span>
             </div>
             <div class="fila-medida-continua">
               <span class="etiqueta-bio">LF:</span>
               <span class="valor-bio-fijo" id="LF"></span>
               <span class="etiqueta-eg">EG:</span>
-              <span class="valor-eg-fijo" id="LF_EG"></span>
-              <span class="extension-linea-bio"></span>
+              <span class="tramo-eg-continuo">
+                <span class="valor-eg-fijo" id="LF_EG"></span>
+                <span class="extension-linea-bio"></span>
+              </span>
             </div>
             <div class="fila-medida-continua">
               <span class="etiqueta-bio">LH:</span>
               <span class="valor-bio-fijo" id="LH"></span>
               <span class="etiqueta-eg">EG:</span>
-              <span class="valor-eg-fijo" id="LH_EG"></span>
-              <span class="extension-linea-bio"></span>
+              <span class="tramo-eg-continuo">
+                <span class="valor-eg-fijo" id="LH_EG"></span>
+                <span class="extension-linea-bio"></span>
+              </span>
             </div>
             <div class="fila-medida-continua">
               <span class="etiqueta-bio">TIB:</span>
               <span class="valor-bio-fijo" id="TIB"></span>
               <span class="etiqueta-eg">EG:</span>
-              <span class="valor-eg-fijo" id="TIB_EG"></span>
-              <span class="extension-linea-bio"></span>
+              <span class="tramo-eg-continuo">
+                <span class="valor-eg-fijo" id="TIB_EG"></span>
+                <span class="extension-linea-bio"></span>
+              </span>
             </div>
           </td>
           <td class="col-der">
