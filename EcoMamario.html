@@ -4,12 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Informe Ecosonográfico Mamario</title>
-<link href="https://fonts.googleapis.com/css2?family=Amsterdam+Four&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amsterdam+Four&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   @page {
     size: letter portrait;
-    margin: 0.28cm 0.55cm;
+    margin: 0.35cm 0.6cm;
   }
 
   * {
@@ -19,9 +18,9 @@
   }
 
   body {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 8.65pt;
-    line-height: 1.22;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    line-height: 1.35;
     color: #111;
     background: #f4f4f4;
     font-weight: normal;
@@ -29,16 +28,15 @@
 
   .hoja {
     width: 21.59cm;
-    height: 27.94cm;
+    min-height: 27.94cm;
     margin: 10px auto;
     background: #fff;
-    padding: 0.28cm 0.55cm;
+    padding: 0.4cm 0.65cm;
     box-shadow: 0 0 8px rgba(0,0,0,0.12);
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow: hidden;
   }
 
   @media print {
@@ -47,9 +45,9 @@
     }
     .hoja {
       width: 100%;
-      height: 100vh;
+      min-height: auto;
       margin: 0;
-      padding: 0.28cm 0.55cm;
+      padding: 0.35cm 0.6cm;
       box-shadow: none;
     }
     .no-print {
@@ -67,9 +65,10 @@
     color: #fff;
     border: none;
     padding: 6px 14px;
-    font-size: 9pt;
+    font-size: 10pt;
     border-radius: 4px;
     cursor: pointer;
+    font-family: "Times New Roman", Times, serif;
   }
 
   .contenido-principal {
@@ -77,7 +76,6 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    min-height: 0;
   }
 
   /* Membrete con fuente Amsterdam 4 y servicios */
@@ -85,15 +83,14 @@
     display: flex;
     align-items: center;
     border-bottom: 1.5px solid #2c3e50;
-    padding-bottom: 2px;
-    margin-bottom: 3px;
-    flex-shrink: 0;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
   }
   .membrete img {
-    height: 34px;
+    height: 44px;
     width: auto;
     object-fit: contain;
-    margin-right: 10px;
+    margin-right: 12px;
   }
   .membrete-info {
     display: flex;
@@ -101,42 +98,41 @@
   }
   .nombre-centro {
     font-family: 'Amsterdam Four', 'Great Vibes', cursive;
-    font-size: 16.5pt;
+    font-size: 19pt;
     color: #1a365d;
-    line-height: 1;
+    line-height: 1.05;
     margin-bottom: 2px;
   }
   .servicios-centro {
-    font-size: 6.9pt;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 8.5pt;
     font-weight: 600;
     color: #444;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.15px;
   }
 
   /* Título del informe (Única negrita junto con datos del paciente) */
   .titulo-informe {
     text-align: center;
-    font-size: 9.6pt;
+    font-size: 12pt;
     font-weight: bold;
-    margin: 7px 0 8px 0;
+    margin: 12px 0 12px 0;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.25px;
     color: #222;
-    flex-shrink: 0;
   }
 
   /* Datos del paciente sin márgenes ni bordes */
   .datos-paciente {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 3px;
-    font-size: 8.9pt;
-    line-height: 1.2;
-    flex-shrink: 0;
+    margin-bottom: 10px;
+    font-size: 11pt;
+    line-height: 1.35;
   }
   .datos-paciente td {
     border: none;
-    padding: 1px 6px 1px 0;
+    padding: 2.5px 6px 2.5px 0;
     vertical-align: top;
     white-space: nowrap;
   }
@@ -150,21 +146,20 @@
 
   /* Secciones clínicas - SIN NEGRITAS */
   .seccion-bloque {
-    border-top: 0.6px solid #dcdcdc;
-    padding-top: 2px;
-    margin-top: 2px;
-    font-size: 8.45pt;
-    line-height: 1.2;
-    flex-shrink: 0;
+    border-top: 0.7px solid #dcdcdc;
+    padding-top: 6px;
+    margin-top: 8px;
+    font-size: 11pt;
+    line-height: 1.35;
   }
   .seccion-separada {
-    margin-top: 7px;
+    margin-top: 10px;
   }
   .titulo-seccion-clinica {
     text-decoration: underline;
-    margin-bottom: 2px;
-    font-size: 8.75pt;
-    line-height: 1.2;
+    margin-bottom: 4px;
+    font-size: 11pt;
+    line-height: 1.3;
   }
 
   /* Tabla maestra tipo Excel (sin bordes visibles, columnas alineadas verticalmente) */
@@ -175,7 +170,7 @@
   }
   .tabla-excel td {
     border: none;
-    padding: 1.1px 4px 1.1px 0;
+    padding: 2px 4px 2px 0;
     vertical-align: baseline;
   }
   .item-pegado {
@@ -183,8 +178,8 @@
   }
   .sino-pegado {
     white-space: nowrap;
-    font-size: 8.35pt;
-    margin-left: 2px;
+    font-size: 11pt;
+    margin-left: 3px;
   }
   .celda-senalar {
     white-space: nowrap;
@@ -192,72 +187,69 @@
     text-overflow: ellipsis;
   }
   .linea-extra {
-    margin-top: 1.5px;
-    margin-bottom: 1px;
-    font-size: 8.45pt;
-    line-height: 1.2;
+    margin-top: 4px;
+    margin-bottom: 2px;
+    font-size: 11pt;
+    line-height: 1.35;
   }
 
   /* Mayor espacio arriba y abajo del párrafo introductorio para que respire */
   .intro-texto {
     margin-top: 12px;
-    margin-bottom: 11px;
+    margin-bottom: 12px;
     text-align: justify;
-    font-size: 8.65pt;
-    line-height: 1.25;
-    flex-shrink: 0;
+    font-size: 11pt;
+    line-height: 1.35;
   }
 
   /* Mayor separación entre Mama Izquierda y Conclusiones/Recomendaciones, y entre ambas líneas */
   .bloque-cierre {
-    border-top: 0.6px solid #dcdcdc;
-    padding-top: 4.5px;
-    margin-top: 10px;
-    font-size: 8.75pt;
-    line-height: 1.28;
-    flex-shrink: 0;
+    border-top: 0.7px solid #dcdcdc;
+    padding-top: 8px;
+    margin-top: 12px;
+    font-size: 11pt;
+    line-height: 1.35;
   }
   .linea-cierre {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .linea-cierre:last-child {
     margin-bottom: 0;
   }
 
-  /* Pie de página inamovible */
+  /* Pie de página */
   .pie-pagina {
     border-top: 1px solid #ddd;
-    padding-top: 2px;
-    margin-top: auto;
+    padding-top: 6px;
+    margin-top: 14px;
     text-align: center;
-    font-size: 8.7pt;
-    line-height: 1.12;
-    flex-shrink: 0;
+    font-size: 10pt;
+    line-height: 1.24;
   }
   .firma-area {
-    width: 245px;
+    width: 260px;
     margin: 0 auto;
   }
   .linea-firma {
     border-top: 1px solid #222;
-    padding-top: 1.5px;
-    margin-bottom: 1.5px;
+    padding-top: 2px;
+    margin-bottom: 2px;
   }
   .dr-firma-texto {
     font-weight: 600;
-    line-height: 1.1;
-    font-size: 8.7pt;
+    line-height: 1.18;
+    font-size: 10pt;
   }
   .cedula-firma {
-    font-size: 8.2pt;
+    font-size: 9pt;
     color: #333;
-    line-height: 1.1;
-    margin-bottom: 2px;
+    line-height: 1.2;
+    margin-bottom: 6px;
   }
   .info-contacto-pie {
-    font-size: 7.1pt;
+    font-size: 8.5pt;
     color: #555;
-    line-height: 1.1;
+    line-height: 1.2;
   }
 </style>
 </head>
@@ -567,12 +559,12 @@
     </div>
   </div>
 
-  <!-- PIE DE PÁGINA INAMOVIBLE -->
+  <!-- PIE DE PÁGINA -->
   <div class="pie-pagina">
     <div class="firma-area">
       <div class="linea-firma"></div>
       <div class="dr-firma-texto">Dr. Julio A. Linares Vargas</div>
-      <div class="dr-firma-texto" style="font-weight: normal; font-size: 8.2pt;">Ecografista</div>
+      <div class="dr-firma-texto" style="font-weight: normal; font-size: 9pt;">Ecografista</div>
       <div class="cedula-firma">C.I. V-12.638.442<br>MPPS/CMEM: 123334</div>
     </div>
     <div class="info-contacto-pie">
