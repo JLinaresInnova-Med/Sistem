@@ -20,7 +20,7 @@
   body {
     font-family: "Times New Roman", Times, serif;
     font-size: 11pt;
-    line-height: 1.32;
+    line-height: 1.38;
     color: #111;
     background: #f4f4f4;
     font-weight: normal;
@@ -31,7 +31,7 @@
     min-height: 27.94cm;
     margin: 8px auto;
     background: #fff;
-    padding: 0.3cm 0.5cm;
+    padding: 0.35cm 0.5cm;
     box-shadow: 0 0 8px rgba(0,0,0,0.12);
     position: relative;
     display: flex;
@@ -83,8 +83,8 @@
     display: flex;
     align-items: center;
     border-bottom: 1.4px solid #2c3e50;
-    padding-bottom: 4px;
-    margin-bottom: 5px;
+    padding-bottom: 5px;
+    margin-bottom: 6px;
   }
   .membrete img {
     height: 35px;
@@ -116,7 +116,7 @@
     text-align: center;
     font-size: 12pt;
     font-weight: bold;
-    margin: 6px 0 7px 0;
+    margin: 14px 0 14px 0;
     text-transform: uppercase;
     letter-spacing: 0.2px;
     color: #222;
@@ -125,19 +125,28 @@
   /* Datos del paciente (etiquetas en negrita) */
   .datos-paciente {
     width: 100%;
-    margin-bottom: 7px;
+    margin-bottom: 14px;
     font-size: 11pt;
-    line-height: 1.32;
+    line-height: 1.38;
   }
   .label-paciente {
     font-weight: bold;
+  }
+  .fila-tipo-fecha {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 0;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
   }
   .fila-datos-unida {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    padding: 1.5px 0;
+    padding: 3px 0;
     flex-wrap: wrap;
   }
   .dato-inline {
@@ -187,33 +196,33 @@
   /* Secciones clínicas - SIN NEGRITAS */
   .seccion-bloque {
     border-top: 0.7px solid #bdbdbd;
-    padding-top: 5px;
-    margin-top: 6px;
+    padding-top: 8px;
+    margin-top: 10px;
     font-size: 11pt;
-    line-height: 1.32;
+    line-height: 1.38;
   }
   .titulo-seccion-clinica {
     text-decoration: underline;
-    margin-bottom: 3px;
+    margin-bottom: 5px;
     font-size: 11pt;
-    line-height: 1.28;
+    line-height: 1.3;
   }
 
   /* Bloque Estática, Líquido y Placenta superior */
   .bloque-estatica {
     border-top: 0.7px solid #bdbdbd;
     border-bottom: 0.7px solid #bdbdbd;
-    padding: 5px 0;
-    margin-top: 4px;
+    padding: 8px 0;
+    margin-top: 6px;
     font-size: 11pt;
-    line-height: 1.32;
+    line-height: 1.38;
   }
   .fila-estatica {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    padding: 1.5px 0;
+    padding: 3px 0;
     flex-wrap: wrap;
   }
   .grupo-estatica {
@@ -226,6 +235,7 @@
   /* Marco central dividido en dos columnas (Biometría / Morfología) */
   .bloque-biometria-morfologia {
     border-bottom: 0.7px solid #bdbdbd;
+    margin-top: 2px;
   }
   .tabla-central {
     width: 100%;
@@ -235,12 +245,12 @@
   .tabla-central td.col-izq {
     width: 44%;
     border-right: 0.7px solid #bdbdbd;
-    padding: 5px 8px 5px 0;
+    padding: 8px 8px 8px 0;
     vertical-align: top;
   }
   .tabla-central td.col-der {
     width: 56%;
-    padding: 5px 0 5px 9px;
+    padding: 8px 0 8px 9px;
     vertical-align: top;
   }
 
@@ -249,7 +259,7 @@
     display: flex;
     align-items: flex-end;
     width: 100%;
-    padding: 1.8px 0;
+    padding: 3px 0;
   }
   .etiqueta-bio {
     white-space: nowrap;
@@ -295,7 +305,7 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 8px;
-    padding: 1.8px 0;
+    padding: 3px 0;
     flex-wrap: wrap;
   }
   .grupo-morf {
@@ -313,7 +323,7 @@
   }
   .tabla-doppler th,
   .tabla-doppler td {
-    padding: 2px 5px;
+    padding: 3.5px 5px;
     vertical-align: bottom;
     font-weight: normal;
   }
@@ -334,14 +344,14 @@
   /* Observaciones finales */
   .bloque-observaciones {
     border-top: 0.7px solid #bdbdbd;
-    padding-top: 5px;
-    margin-top: 6px;
+    padding-top: 8px;
+    margin-top: 10px;
     font-size: 11pt;
-    line-height: 1.32;
+    line-height: 1.38;
   }
   .texto-obs-libre {
-    margin-top: 2px;
-    min-height: 24px;
+    margin-top: 4px;
+    min-height: 36px;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
@@ -349,11 +359,11 @@
   /* Pie de página */
   .pie-pagina {
     border-top: 1px solid #ccc;
-    padding-top: 5px;
-    margin-top: 10px;
+    padding-top: 6px;
+    margin-top: 16px;
     text-align: center;
     font-size: 10pt;
-    line-height: 1.22;
+    line-height: 1.24;
   }
   .firma-area {
     width: 270px;
@@ -366,19 +376,19 @@
   }
   .dr-firma-texto {
     font-weight: 600;
-    line-height: 1.18;
+    line-height: 1.2;
     font-size: 10pt;
   }
   .cedula-firma {
     font-size: 9pt;
     color: #333;
-    line-height: 1.18;
+    line-height: 1.2;
     margin-bottom: 2px;
   }
   .info-contacto-pie {
     font-size: 8.5pt;
     color: #555;
-    line-height: 1.18;
+    line-height: 1.2;
   }
 </style>
 </head>
@@ -404,7 +414,7 @@
 
     <!-- DATOS DEL PACIENTE (ETIQUETAS EN NEGRITA) -->
     <div class="datos-paciente">
-      <div class="fila-datos-unida">
+      <div class="fila-tipo-fecha">
         <span class="dato-inline">
           <span class="label-paciente">Tipo de Examen:</span>
           <span class="opcion-marca" data-grupo="Tipo_de_Examen" data-opcion="Pelvico">Pélvico:( )</span>
@@ -626,7 +636,7 @@
                 <span class="extension-linea-bio"></span>
               </span>
             </div>
-            <div class="fila-morf-der" style="margin-top: 2px;">
+            <div class="fila-morf-der" style="margin-top: 4px;">
               <span class="grupo-morf"><span>(P):</span> <span class="linea-campo linea-corta" id="P"></span></span>
               <span class="grupo-morf"><span>PEF:</span> <span class="linea-campo linea-mediana" id="PEF"></span></span>
             </div>
@@ -699,7 +709,7 @@
     </div>
 
     <!-- DATOS DOPPLER -->
-    <div class="seccion-bloque" style="border-top:none; margin-top:3px;">
+    <div class="seccion-bloque" style="border-top:none; margin-top:6px;">
       <div class="titulo-seccion-clinica">Datos Doppler</div>
       <table class="tabla-doppler">
         <thead>
