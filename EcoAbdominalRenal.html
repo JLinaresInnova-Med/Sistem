@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ecosonograma Abdominal con énfasis Renal</title>
-<!-- Importamos la tipografía Amsterdam 4 y Montserrat -->
-<link href="https://fonts.googleapis.com/css2?family=Amsterdam+Four&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<!-- Importamos la tipografía Amsterdam 4 y Times New Roman -->
+<link href="https://fonts.googleapis.com/css2?family=Amsterdam+Four&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
   @page {
     size: letter portrait;
-    margin: 0.6cm 0.8cm;
+    margin: 0.35cm 0.6cm;
   }
 
   * {
@@ -20,9 +19,9 @@
   }
 
   body {
-    font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 10pt;
-    line-height: 1.25;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 11pt;
+    line-height: 1.35;
     color: #111;
     background: #f4f4f4;
     font-weight: normal;
@@ -30,16 +29,15 @@
 
   .hoja {
     width: 21.59cm;
-    height: 27.94cm;
+    min-height: 27.94cm;
     margin: 10px auto;
     background: #fff;
-    padding: 0.6cm 0.8cm;
+    padding: 0.4cm 0.65cm;
     box-shadow: 0 0 8px rgba(0,0,0,0.12);
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow: hidden;
   }
 
   @media print {
@@ -48,9 +46,9 @@
     }
     .hoja {
       width: 100%;
-      height: 100vh;
+      min-height: auto;
       margin: 0;
-      padding: 0.6cm 0.8cm;
+      padding: 0.35cm 0.6cm;
       box-shadow: none;
     }
     .no-print {
@@ -69,9 +67,10 @@
     color: #fff;
     border: none;
     padding: 6px 14px;
-    font-size: 9pt;
+    font-size: 10pt;
     border-radius: 4px;
     cursor: pointer;
+    font-family: "Times New Roman", Times, serif;
   }
 
   /* Contenido principal superior */
@@ -87,11 +86,11 @@
     display: flex;
     align-items: center;
     border-bottom: 1.5px solid #2c3e50;
-    padding-bottom: 6px;
-    margin-bottom: 10px;
+    padding-bottom: 5px;
+    margin-bottom: 8px;
   }
   .membrete img {
-    height: 52px;
+    height: 44px;
     width: auto;
     object-fit: contain;
     margin-right: 12px;
@@ -102,26 +101,27 @@
   }
   .nombre-centro {
     font-family: 'Amsterdam Four', 'Great Vibes', cursive;
-    font-size: 21pt;
+    font-size: 19pt;
     color: #1a365d;
-    line-height: 1;
-    margin-bottom: 3px;
+    line-height: 1.05;
+    margin-bottom: 2px;
   }
   .servicios-centro {
-    font-size: 7.8pt;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 8.5pt;
     font-weight: 600;
     color: #444;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.15px;
   }
 
   /* Título del informe (Única negrita junto con datos del paciente) */
   .titulo-informe {
     text-align: center;
-    font-size: 11pt;
+    font-size: 12pt;
     font-weight: bold;
-    margin: 6px 0 10px 0;
+    margin: 10px 0 11px 0;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.25px;
     color: #222;
   }
 
@@ -129,8 +129,8 @@
   .datos-paciente {
     width: 100%;
     border-collapse: collapse;
-    margin-bottom: 8px;
-    font-size: 9.8pt;
+    margin-bottom: 10px;
+    font-size: 11pt;
   }
   .datos-paciente td {
     padding: 2.5px 4px 2.5px 0;
@@ -142,24 +142,24 @@
 
   /* Texto introductorio despejado */
   .intro {
-    margin-top: 12px;
-    margin-bottom: 12px;
+    margin-top: 10px;
+    margin-bottom: 10px;
     text-align: justify;
-    font-size: 9.8pt;
+    font-size: 11pt;
   }
 
   /* Secciones clínicas con mejor espacio vertical - SIN NEGRITAS */
   .seccion {
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     padding-bottom: 4px;
     border-bottom: 0.5px solid #eaeaea;
   }
   .linea {
-    margin-bottom: 2.5px;
+    margin-bottom: 2px;
   }
   .item {
     display: inline-block;
-    margin-right: 12px;
+    margin-right: 10px;
   }
   .alteraciones {
     margin-top: 2px;
@@ -170,14 +170,18 @@
     margin-bottom: 6px;
   }
   .bloque-final .linea {
-    margin-bottom: 4px;
+    margin-bottom: 3px;
+  }
+  .alteraciones-final {
+    margin-top: 10px;
+    margin-bottom: 10px;
   }
 
   /* Pie de página inamovible perfectamente equilibrado */
   .pie-pagina {
     border-top: 1px solid #ddd;
     padding-top: 6px;
-    margin-top: auto;
+    margin-top: 12px;
     text-align: center;
     font-size: 10pt;
   }
@@ -188,21 +192,21 @@
   .linea-firma {
     border-top: 1px solid #222;
     padding-top: 2px;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
   .dr-firma-texto {
     font-weight: 600;
-    line-height: 1.15;
+    line-height: 1.18;
     font-size: 10pt;
   }
   .cedula-firma {
-    font-size: 9.5pt;
+    font-size: 9pt;
     color: #333;
     line-height: 1.2;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
   }
   .info-contacto-pie {
-    font-size: 8.2pt;
+    font-size: 8.5pt;
     color: #555;
     line-height: 1.2;
   }
@@ -367,12 +371,12 @@
         <span class="item">Litiasis: <span id="Litiasis_75"></span></span>
         <span class="item">Ureterocele: <span id="Ureterocele"></span></span>
       </div>
-      <div class="alteraciones">Describir alteraciones: <span id="Describir_alteraciones_Vejiga"></span></div>
     </div>
 
-    <!-- DIAGNÓSTICO Y RECOMENDACIONES -->
+    <!-- DIAGNÓSTICO, ALTERACIONES Y RECOMENDACIONES -->
     <div class="bloque-final">
       <div class="linea">Diagnóstico: <span id="Diagnostico"></span></div>
+      <div class="linea alteraciones-final">Alteraciones: <span id="Describir_alteraciones_Vejiga"></span></div>
       <div class="linea">Recomendaciones: <span id="Recomendaciones"></span></div>
     </div>
   </div>
@@ -382,7 +386,7 @@
     <div class="firma-area">
       <div class="linea-firma"></div>
       <div class="dr-firma-texto">Dr. Julio A. Linares Vargas</div>
-      <div class="dr-firma-texto" style="font-weight: normal; font-size: 9.5pt;">Ecografista</div>
+      <div class="dr-firma-texto" style="font-weight: normal; font-size: 9pt;">Ecografista</div>
       <div class="cedula-firma">C.I. V-12.638.442<br>MPPS/CMEM: 123334</div>
     </div>
     <div class="info-contacto-pie">
