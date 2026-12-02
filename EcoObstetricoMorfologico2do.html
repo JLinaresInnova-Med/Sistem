@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Informe Ecosonográfico Obstétrico Morfológico 2do Trimestre</title>
+<title>Informe Ecosonográfico Obstétrico Morfológico - Doppler 2do Trimestre</title>
 <link href="https://fonts.googleapis.com/css2?family=Amsterdam+Four&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -20,8 +20,8 @@
 
   body {
     font-family: 'Montserrat', Arial, sans-serif;
-    font-size: 7.45pt;
-    line-height: 1.15;
+    font-size: 7.3pt;
+    line-height: 1.14;
     color: #111;
     background: #f4f4f4;
     font-weight: normal;
@@ -116,11 +116,11 @@
   /* Título del informe (Única negrita junto con datos del paciente) */
   .titulo-informe {
     text-align: center;
-    font-size: 8.8pt;
+    font-size: 8.6pt;
     font-weight: bold;
-    margin: 6px 0 7px 0;
+    margin: 5px 0 6px 0;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.25px;
     color: #222;
     flex-shrink: 0;
   }
@@ -129,7 +129,7 @@
   .datos-paciente {
     width: 100%;
     margin-bottom: 5px;
-    font-size: 7.5pt;
+    font-size: 7.45pt;
     line-height: 1.2;
     flex-shrink: 0;
   }
@@ -155,8 +155,8 @@
   .linea-campo {
     display: inline-block;
     border-bottom: 0.8px solid #333;
-    min-width: 44px;
-    padding: 0 3px 0.5px 3px;
+    min-width: 42px;
+    padding: 0 2px 0.5px 2px;
     vertical-align: baseline;
     line-height: 1.05;
   }
@@ -164,71 +164,90 @@
     min-width: 22px;
   }
   .linea-mediana {
-    min-width: 60px;
+    min-width: 58px;
   }
   .linea-larga {
-    min-width: 98px;
+    min-width: 92px;
+  }
+
+  .opcion-marca {
+    white-space: nowrap;
+    margin-left: 2px;
+    font-size: 7.2pt;
+  }
+  .opcion-activa {
+    font-weight: 600;
+  }
+  .caja-sexo {
+    display: inline-block;
+    border: 0.8px solid #333;
+    min-width: 18px;
+    padding: 0 3px;
+    text-align: center;
+    line-height: 1.1;
+    margin-left: 2px;
   }
 
   /* Secciones clínicas - SIN NEGRITAS */
   .seccion-bloque {
     border-top: 0.6px solid #bdbdbd;
-    padding-top: 3.5px;
-    margin-top: 4.5px;
-    font-size: 7.35pt;
+    padding-top: 3px;
+    margin-top: 4px;
+    font-size: 7.25pt;
     line-height: 1.15;
     flex-shrink: 0;
   }
   .titulo-seccion-clinica {
     text-decoration: underline;
-    margin-bottom: 2.5px;
-    font-size: 7.55pt;
+    margin-bottom: 2px;
+    font-size: 7.45pt;
     line-height: 1.12;
   }
 
-  .tabla-excel {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-  }
-  .tabla-excel td {
-    border: none;
-    padding: 1.3px 4px 1.3px 0;
-    vertical-align: bottom;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-  }
-  .item-pegado {
-    white-space: nowrap;
-  }
-  .sino-pegado {
-    white-space: nowrap;
-    font-size: 7.35pt;
-    margin-left: 2px;
-  }
-
-  /* Marco superior dividido en dos columnas (Biometría / Estática, Líquido y Placenta) */
-  .bloque-biometria-superior {
+  /* Bloque Estática, Líquido y Placenta superior */
+  .bloque-estatica {
     border-top: 0.6px solid #bdbdbd;
     border-bottom: 0.6px solid #bdbdbd;
-    margin-top: 4px;
-    margin-bottom: 2px;
+    padding: 3px 0;
+    margin-top: 3px;
+    font-size: 7.2pt;
+    line-height: 1.18;
     flex-shrink: 0;
   }
-  .tabla-superior {
+  .fila-estatica {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 1.2px 0;
+    flex-wrap: nowrap;
+  }
+  .grupo-estatica {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    white-space: nowrap;
+  }
+
+  /* Marco central dividido en dos columnas (Biometría / Morfología) */
+  .bloque-biometria-morfologia {
+    border-bottom: 0.6px solid #bdbdbd;
+    flex-shrink: 0;
+  }
+  .tabla-central {
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
   }
-  .tabla-superior td.col-izq {
-    width: 46%;
+  .tabla-central td.col-izq {
+    width: 42%;
     border-right: 0.6px solid #bdbdbd;
-    padding: 3.5px 6px 3.5px 0;
+    padding: 3px 6px 3px 0;
     vertical-align: top;
   }
-  .tabla-superior td.col-der {
-    width: 54%;
-    padding: 3.5px 0 3.5px 7px;
+  .tabla-central td.col-der {
+    width: 58%;
+    padding: 3px 0 3px 7px;
     vertical-align: top;
   }
 
@@ -237,7 +256,7 @@
     display: flex;
     align-items: flex-end;
     width: 100%;
-    padding: 1.4px 0;
+    padding: 1.5px 0;
   }
   .etiqueta-bio {
     white-space: nowrap;
@@ -278,32 +297,59 @@
     align-self: flex-end;
   }
 
-  .fila-der-pegada {
+  .fila-morf-der {
     display: flex;
     align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
+    justify-content: space-between;
+    gap: 6px;
     padding: 1.4px 0;
+    flex-wrap: nowrap;
   }
-  .grupo-campo-corto {
+  .grupo-morf {
     display: inline-flex;
     align-items: baseline;
     gap: 2px;
     white-space: nowrap;
   }
 
+  /* Tabla Doppler */
+  .tabla-doppler {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .tabla-doppler th,
+  .tabla-doppler td {
+    padding: 1.4px 4px;
+    vertical-align: bottom;
+    font-weight: normal;
+  }
+  .tabla-doppler th {
+    text-align: center;
+    border-bottom: 0.6px solid #d0d0d0;
+    font-size: 7.15pt;
+  }
+  .tabla-doppler td.col-vaso {
+    width: 34%;
+    text-align: left;
+  }
+  .tabla-doppler td.col-valor {
+    width: 22%;
+    text-align: center;
+  }
+
   /* Observaciones finales */
   .bloque-observaciones {
     border-top: 0.6px solid #bdbdbd;
-    padding-top: 4px;
-    margin-top: 5px;
-    font-size: 7.45pt;
-    line-height: 1.22;
+    padding-top: 3.5px;
+    margin-top: 4px;
+    font-size: 7.35pt;
+    line-height: 1.2;
     flex-shrink: 0;
   }
   .texto-obs-libre {
     margin-top: 2px;
-    min-height: 18px;
+    min-height: 20px;
     word-wrap: break-word;
     overflow-wrap: break-word;
   }
@@ -363,15 +409,15 @@
     </div>
 
     <!-- TÍTULO EN NEGRITA -->
-    <div class="titulo-informe">Informe Ecosonográfico Obstétrico Morfológico 2do Trimestre</div>
+    <div class="titulo-informe">Informe Ecosonográfico Obstétrico Morfológico - Doppler 2do Trimestre</div>
 
     <!-- DATOS DEL PACIENTE (ETIQUETAS EN NEGRITA) -->
     <div class="datos-paciente">
       <div class="fila-datos-unida">
-        <span class="item-pegado">
+        <span class="dato-inline">
           <span class="label-paciente">Tipo de Examen:</span>
-          <span class="sino-pegado" data-tipo-examen="Pelvico">Pélvico:( )</span>
-          <span class="sino-pegado" data-tipo-examen="Transvaginal">Transvaginal:( )</span>
+          <span class="opcion-marca" data-grupo="Tipo_de_Examen" data-opcion="Pelvico">Pélvico:( )</span>
+          <span class="opcion-marca" data-grupo="Tipo_de_Examen" data-opcion="Transvaginal">Transvaginal:( )</span>
           <span id="Tipo_de_Examen" style="display:none;"></span>
         </span>
         <span class="dato-inline">
@@ -425,9 +471,114 @@
       </div>
     </div>
 
-    <!-- BLOQUE SUPERIOR: BIOMETRÍA FETAL (IZQUIERDA) Y ESTÁTICA / LÍQUIDO / PLACENTA (DERECHA) -->
-    <div class="bloque-biometria-superior">
-      <table class="tabla-superior">
+    <!-- BLOQUE ESTÁTICA, VITALIDAD, LÍQUIDO Y PLACENTA -->
+    <div class="bloque-estatica">
+      <div class="fila-estatica">
+        <span class="grupo-estatica">
+          <span>Presentación:</span>
+          <span class="opcion-marca" data-grupo="Presentacion" data-opcion="Cefalica">Cefálica:( )</span>
+          <span class="opcion-marca" data-grupo="Presentacion" data-opcion="Podalica">Podálica:( )</span>
+          <span id="Presentacion" style="display:none;"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>Posición:</span>
+          <span class="opcion-marca" data-grupo="Posicion" data-opcion="Der">Der:( )</span>
+          <span class="opcion-marca" data-grupo="Posicion" data-opcion="Izq">Izq:( )</span>
+          <span id="Posicion" style="display:none;"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>Situación:</span>
+          <span class="opcion-marca" data-grupo="Situacion" data-opcion="Longit">Longit:( )</span>
+          <span class="opcion-marca" data-grupo="Situacion" data-opcion="Transverso">Transverso:( )</span>
+          <span class="opcion-marca" data-grupo="Situacion" data-opcion="Oblicua">Oblicua:( )</span>
+          <span id="Situacion" style="display:none;"></span>
+        </span>
+      </div>
+
+      <div class="fila-estatica">
+        <span class="grupo-estatica">
+          <span>Actividad Cardiaca:</span>
+          <span class="opcion-marca" data-grupo="Actividad_Cardiaca" data-opcion="Si">Si:( )</span>
+          <span class="opcion-marca" data-grupo="Actividad_Cardiaca" data-opcion="No">No:( )</span>
+          <span id="Actividad_Cardiaca" style="display:none;"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>Actividad Motora:</span>
+          <span class="opcion-marca" data-grupo="Actividad_Motora" data-opcion="Si">Si:( )</span>
+          <span class="opcion-marca" data-grupo="Actividad_Motora" data-opcion="No">No:( )</span>
+          <span id="Actividad_Motora" style="display:none;"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>Tono:</span>
+          <span class="opcion-marca" data-grupo="Tono" data-opcion="Si">Si:( )</span>
+          <span class="opcion-marca" data-grupo="Tono" data-opcion="No">No:( )</span>
+          <span id="Tono" style="display:none;"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>M Resp:</span>
+          <span class="opcion-marca" data-grupo="M_Resp" data-opcion="Si">Si:( )</span>
+          <span class="opcion-marca" data-grupo="M_Resp" data-opcion="No">No:( )</span>
+          <span id="M_Resp" style="display:none;"></span>
+        </span>
+      </div>
+
+      <div class="fila-estatica">
+        <span class="grupo-estatica">
+          <span>Líquido Amniótico:</span>
+          <span class="opcion-marca" data-grupo="Liquido_Amniotico" data-opcion="Normal">Normal:( )</span>
+          <span class="opcion-marca" data-grupo="Liquido_Amniotico" data-opcion="Aumentado">Aumentado:( )</span>
+          <span class="opcion-marca" data-grupo="Liquido_Amniotico" data-opcion="Disminuido">Disminuido:( )</span>
+          <span id="Liquido_Amniotico" style="display:none;"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>ILA:</span>
+          <span class="linea-campo linea-corta" id="ILA"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>MVM:</span>
+          <span class="linea-campo linea-corta" id="MVM"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>Percentil:</span>
+          <span class="linea-campo linea-corta" id="Percentil"></span>
+        </span>
+      </div>
+
+      <div class="fila-estatica">
+        <span class="grupo-estatica">
+          <span>Placenta Localización:</span>
+          <span class="opcion-marca" data-grupo="Placenta_Localizacion" data-opcion="Anterior">Pared Ant:( )</span>
+          <span class="opcion-marca" data-grupo="Placenta_Localizacion" data-opcion="Posterior">Poste:( )</span>
+          <span id="Placenta_Localizacion" style="display:none;"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>Nivel:</span>
+          <span class="opcion-marca" data-grupo="Placenta_Nivel" data-opcion="Superior">Superior:( )</span>
+          <span class="opcion-marca" data-grupo="Placenta_Nivel" data-opcion="Medio">Medio:( )</span>
+          <span class="opcion-marca" data-grupo="Placenta_Nivel" data-opcion="Inferior">Inferior:( )</span>
+          <span id="Placenta_Nivel" style="display:none;"></span>
+        </span>
+        <span class="grupo-estatica">
+          <span>Grado:</span>
+          <span class="opcion-marca" data-grupo="Placenta_Grado" data-opcion="0">0</span>
+          <span class="opcion-marca" data-grupo="Placenta_Grado" data-opcion="1">1</span>
+          <span class="opcion-marca" data-grupo="Placenta_Grado" data-opcion="2">2</span>
+          <span class="opcion-marca" data-grupo="Placenta_Grado" data-opcion="3">3</span>
+          <span id="Placenta_Grado" style="display:none;"></span>
+        </span>
+      </div>
+
+      <div class="fila-estatica">
+        <span class="grupo-estatica" style="flex:1;">
+          <span>Observación:</span>
+          <span class="linea-campo" style="flex:1; min-width: 140px;" id="Placenta_Observacion"></span>
+        </span>
+      </div>
+    </div>
+
+    <!-- BLOQUE CENTRAL: BIOMETRÍA FETAL (IZQUIERDA) Y MORFOLOGÍA FETAL (DERECHA) -->
+    <div class="bloque-biometria-morfologia">
+      <table class="tabla-central">
         <tr>
           <td class="col-izq">
             <div class="fila-medida-continua">
@@ -484,111 +635,116 @@
                 <span class="extension-linea-bio"></span>
               </span>
             </div>
-            <div class="fila-der-pegada" style="margin-top: 2px;">
-              <span class="grupo-campo-corto"><span>P:</span> <span class="linea-campo linea-corta" id="P"></span></span>
-              <span class="grupo-campo-corto"><span>PEF:</span> <span class="linea-campo linea-mediana" id="PEF"></span></span>
+            <div class="fila-morf-der" style="margin-top: 2px;">
+              <span class="grupo-morf"><span>(P):</span> <span class="linea-campo linea-corta" id="P"></span></span>
+              <span class="grupo-morf"><span>PEF:</span> <span class="linea-campo linea-mediana" id="PEF"></span></span>
             </div>
           </td>
-          <td class="col-der">
-            <div class="fila-der-pegada">
-              <span class="grupo-campo-corto"><span>Presentación:</span> <span class="linea-campo linea-corta" id="Presentacion"></span></span>
-              <span class="grupo-campo-corto"><span>Posición:</span> <span class="linea-campo linea-corta" id="Posicion"></span></span>
-              <span class="grupo-campo-corto"><span>Situación:</span> <span class="linea-campo linea-corta" id="Situacion"></span></span>
-            </div>
-            <div class="fila-der-pegada">
-              <span class="grupo-campo-corto"><span>Actividad Cardiaca:</span> <span class="linea-campo linea-corta" id="Actividad_Cardiaca"></span></span>
-              <span class="grupo-campo-corto"><span>Actividad Motora:</span> <span class="linea-campo linea-corta" id="Actividad_Motora"></span></span>
-            </div>
-            <div class="fila-der-pegada">
-              <span class="grupo-campo-corto"><span>Tono:</span> <span class="linea-campo linea-corta" id="Tono"></span></span>
-              <span class="grupo-campo-corto"><span>M Resp:</span> <span class="linea-campo linea-corta" id="M_Resp"></span></span>
-            </div>
-            <div class="fila-der-pegada">
-              <span class="grupo-campo-corto"><span>Líquido Amniótico:</span> <span class="linea-campo linea-corta" id="Liquido_Amniotico"></span></span>
-              <span class="grupo-campo-corto"><span>ILA:</span> <span class="linea-campo linea-corta" id="ILA"></span></span>
-              <span class="grupo-campo-corto"><span>MVM:</span> <span class="linea-campo linea-corta" id="MVM"></span></span>
-              <span class="grupo-campo-corto"><span>Percentil:</span> <span class="linea-campo linea-corta" id="Percentil"></span></span>
-            </div>
-            <div class="fila-der-pegada">
-              <span class="grupo-campo-corto"><span>Placenta Localización:</span> <span class="linea-campo linea-corta" id="Placenta_Localizacion"></span></span>
-              <span class="grupo-campo-corto"><span>Nivel:</span> <span class="linea-campo linea-corta" id="Placenta_Nivel"></span></span>
-              <span class="grupo-campo-corto"><span>Grado:</span> <span class="linea-campo linea-corta" id="Placenta_Grado"></span></span>
-            </div>
-            <div class="fila-der-pegada">
-              <span class="grupo-campo-corto" style="flex:1;"><span>Placenta Observación:</span> <span class="linea-campo linea-mediana" style="flex:1;" id="Placenta_Observacion"></span></span>
-            </div>
-          </td>
-        </tr>
-      </table>
-    </div>
 
-    <!-- DATOS MORFOLÓGICOS FETALES -->
-    <div class="seccion-bloque">
-      <div class="titulo-seccion-clinica">Datos Morfológicos Fetales</div>
-      <table class="tabla-excel">
-        <colgroup>
-          <col style="width: 34%;">
-          <col style="width: 33%;">
-          <col style="width: 33%;">
-        </colgroup>
-        <tr>
-          <td><span>Interorbitario Int:</span> <span class="linea-campo linea-corta" id="Interorbitario_Int"></span></td>
-          <td><span>Pliegue Nucal:</span> <span class="linea-campo linea-corta" id="Pliegue_Nucal"></span></td>
-          <td><span>C Magna:</span> <span class="linea-campo linea-corta" id="C_Magna"></span></td>
-        </tr>
-        <tr>
-          <td><span>D transverso Cereberal:</span> <span class="linea-campo linea-corta" id="D_transverso_Cereberal"></span></td>
-          <td><span>Columna:</span> <span class="linea-campo linea-mediana" id="Columna"></span></td>
-          <td><span>Estómago:</span> <span class="linea-campo linea-mediana" id="Estomago"></span></td>
-        </tr>
-        <tr>
-          <td><span>Estómago Plenitud:</span> <span class="linea-campo linea-corta" id="Estomago_Plenitud"></span></td>
-          <td><span>A Riñones:</span> <span class="linea-campo linea-mediana" id="A_Rinones"></span></td>
-          <td><span>Intestino grado:</span> <span class="linea-campo linea-corta" id="Intestino_grado"></span></td>
-        </tr>
-        <tr>
-          <td><span>Vejiga Vist:</span> <span class="linea-campo linea-corta" id="Vejiga_Vist"></span></td>
-          <td><span>C Umbilical 3 Elem:</span> <span class="linea-campo linea-corta" id="C_Umbilical_3_Elem"></span></td>
-          <td><span>Sexo:</span> <span class="linea-campo linea-corta" id="Sexo"></span></td>
-        </tr>
-        <tr>
-          <td colspan="3"><span>Observación Fetal:</span> <span class="linea-campo linea-larga" style="min-width: 260px;" id="Observacion_Fetal"></span></td>
+          <td class="col-der">
+            <div class="fila-morf-der">
+              <span class="grupo-morf"><span>Interorbitario Int:</span> <span class="linea-campo linea-corta" id="Interorbitario_Int"></span></span>
+              <span class="grupo-morf"><span>Pliegue Nucal:</span> <span class="linea-campo linea-corta" id="Pliegue_Nucal"></span></span>
+            </div>
+            <div class="fila-morf-der">
+              <span class="grupo-morf"><span>C. Magna:</span> <span class="linea-campo linea-corta" id="C_Magna"></span></span>
+              <span class="grupo-morf"><span>D. transverso Cereberal:</span> <span class="linea-campo linea-corta" id="D_transverso_Cereberal"></span></span>
+            </div>
+            <div class="fila-morf-der">
+              <span class="grupo-morf"><span>Columna:</span> <span class="linea-campo linea-corta" id="Columna"></span></span>
+              <span class="grupo-morf"><span>Estómago:</span> <span class="linea-campo linea-corta" id="Estomago"></span></span>
+              <span class="grupo-morf">
+                <span>Plenit:</span>
+                <span class="opcion-marca" data-grupo="Estomago_Plenitud" data-opcion="Si">Si:( )</span>
+                <span class="opcion-marca" data-grupo="Estomago_Plenitud" data-opcion="No">No:( )</span>
+                <span id="Estomago_Plenitud" style="display:none;"></span>
+              </span>
+            </div>
+            <div class="fila-morf-der">
+              <span class="grupo-morf">
+                <span>A. Riñones:</span>
+                <span class="opcion-marca" data-grupo="A_Rinones" data-opcion="Si">Si:( )</span>
+                <span class="opcion-marca" data-grupo="A_Rinones" data-opcion="No">No:( )</span>
+                <span id="A_Rinones" style="display:none;"></span>
+              </span>
+              <span class="grupo-morf">
+                <span>Intestino grado:</span>
+                <span class="opcion-marca" data-grupo="Intestino_grado" data-opcion="I">I</span>
+                <span class="opcion-marca" data-grupo="Intestino_grado" data-opcion="II">II</span>
+                <span class="opcion-marca" data-grupo="Intestino_grado" data-opcion="III">III</span>
+                <span class="opcion-marca" data-grupo="Intestino_grado" data-opcion="IV">IV</span>
+                <span id="Intestino_grado" style="display:none;"></span>
+              </span>
+            </div>
+            <div class="fila-morf-der">
+              <span class="grupo-morf">
+                <span>Vejiga Vist:</span>
+                <span class="opcion-marca" data-grupo="Vejiga_Vist" data-opcion="Si">Si:( )</span>
+                <span class="opcion-marca" data-grupo="Vejiga_Vist" data-opcion="No">No:( )</span>
+                <span id="Vejiga_Vist" style="display:none;"></span>
+              </span>
+              <span class="grupo-morf">
+                <span>C. Umbilical 3 Elem:</span>
+                <span class="opcion-marca" data-grupo="C_Umbilical_3_Elem" data-opcion="Si">Si:( )</span>
+                <span class="opcion-marca" data-grupo="C_Umbilical_3_Elem" data-opcion="No">No:( )</span>
+                <span id="C_Umbilical_3_Elem" style="display:none;"></span>
+              </span>
+            </div>
+            <div class="fila-morf-der">
+              <span class="grupo-morf">
+                <span>Sexo:</span>
+                <span class="opcion-marca" data-grupo="Sexo" data-opcion="M">M:</span><span class="caja-sexo" data-caja-sexo="M"></span>
+                <span class="opcion-marca" data-grupo="Sexo" data-opcion="F">F:</span><span class="caja-sexo" data-caja-sexo="F"></span>
+                <span id="Sexo" style="display:none;"></span>
+              </span>
+              <span class="grupo-morf" style="flex:1;">
+                <span>Observación:</span>
+                <span class="linea-campo" style="flex:1; min-width: 70px;" id="Observacion_Fetal"></span>
+              </span>
+            </div>
+          </td>
         </tr>
       </table>
     </div>
 
     <!-- DATOS DOPPLER -->
-    <div class="seccion-bloque">
+    <div class="seccion-bloque" style="border-top:none; margin-top:2px;">
       <div class="titulo-seccion-clinica">Datos Doppler</div>
-      <table class="tabla-excel">
-        <colgroup>
-          <col style="width: 50%;">
-          <col style="width: 50%;">
-        </colgroup>
-        <tr>
-          <td>
-            <span>Arteria Uterina Derecha — IP:</span> <span class="linea-campo linea-corta" id="Arteria_Uterina_Derecha_IP"></span>
-            <span>IR:</span> <span class="linea-campo linea-corta" id="Arteria_Uterina_Derecha_IR"></span>
-            <span>SD:</span> <span class="linea-campo linea-corta" id="Arteria_Uterina_Derecha_SD"></span>
-          </td>
-          <td>
-            <span>Arteria Uterina Izquierda — IP:</span> <span class="linea-campo linea-corta" id="Arteria_Uterina_Izquierda_IP"></span>
-            <span>IR:</span> <span class="linea-campo linea-corta" id="Arteria_Uterina_Izquierda_IR"></span>
-            <span>SD:</span> <span class="linea-campo linea-corta" id="Arteria_Uterina_Izquierda_SD"></span>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <span>Arteria Umbilical Lib — IP:</span> <span class="linea-campo linea-corta" id="Arteria_Umbilical_Lib_IP"></span>
-            <span>IR:</span> <span class="linea-campo linea-corta" id="Arteria_Umbilical_Lib_IR"></span>
-            <span>SD:</span> <span class="linea-campo linea-corta" id="Arteria_Umbilical_Lib_SD"></span>
-          </td>
-          <td>
-            <span>ACM — IP:</span> <span class="linea-campo linea-corta" id="ACM_IP"></span>
-            <span>IR:</span> <span class="linea-campo linea-corta" id="ACM_IR"></span>
-            <span>SD:</span> <span class="linea-campo linea-corta" id="ACM_SD"></span>
-          </td>
-        </tr>
+      <table class="tabla-doppler">
+        <thead>
+          <tr>
+            <th class="col-vaso" style="text-align:left;">Doppler</th>
+            <th class="col-valor">IP</th>
+            <th class="col-valor">IR</th>
+            <th class="col-valor">S/D</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-vaso">Arteria Uterina Derecha</td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="Arteria_Uterina_Derecha_IP"></span></td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="Arteria_Uterina_Derecha_IR"></span></td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="Arteria_Uterina_Derecha_SD"></span></td>
+          </tr>
+          <tr>
+            <td class="col-vaso">Arteria Uterina Izquierda</td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="Arteria_Uterina_Izquierda_IP"></span></td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="Arteria_Uterina_Izquierda_IR"></span></td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="Arteria_Uterina_Izquierda_SD"></span></td>
+          </tr>
+          <tr>
+            <td class="col-vaso">Arteria Umbilical Lib</td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="Arteria_Uterina_Umbilical_Lib_IP"></span><span class="linea-campo linea-mediana" id="Arteria_Umbilical_Lib_IP" style="display:none;"></span></td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="Arteria_Umbilical_Lib_IR"></span></td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="Arteria_Umbilical_Lib_SD"></span></td>
+          </tr>
+          <tr>
+            <td class="col-vaso">ACM</td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="ACM_IP"></span></td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="ACM_IR"></span></td>
+            <td class="col-valor"><span class="linea-campo linea-mediana" id="ACM_SD"></span></td>
+          </tr>
+        </tbody>
       </table>
     </div>
 
@@ -620,18 +776,72 @@
       .replace(/[._\s:/-]+/g, '');
   }
 
-  function actualizarTipoExamen(valor) {
-    const limpio = (valor || '').trim().toLowerCase()
+  function normalizarValor(str) {
+    return (str || '').trim().toLowerCase()
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const elPelvico = document.querySelector('[data-tipo-examen="Pelvico"]');
-    const elTransvaginal = document.querySelector('[data-tipo-examen="Transvaginal"]');
+  }
 
-    if (elPelvico) {
-      elPelvico.textContent = limpio.includes('pelv') ? 'Pélvico:(X)' : 'Pélvico:( )';
-    }
-    if (elTransvaginal) {
-      elTransvaginal.textContent = limpio.includes('transvag') ? 'Transvaginal:(X)' : 'Transvaginal:( )';
-    }
+  function aplicarMarcasOpciones(valoresRecibidos) {
+    const grupos = document.querySelectorAll('[data-grupo]');
+    const nombresGrupos = new Set();
+    grupos.forEach(el => nombresGrupos.add(el.getAttribute('data-grupo')));
+
+    nombresGrupos.forEach(nombreGrupo => {
+      const claveGrupo = normalizarClave(nombreGrupo);
+      if (!Object.prototype.hasOwnProperty.call(valoresRecibidos, claveGrupo)) return;
+
+      const rawVal = valoresRecibidos[claveGrupo];
+      const val = normalizarValor(rawVal);
+      if (!val) return;
+
+      const items = document.querySelectorAll(`[data-grupo="${nombreGrupo}"]`);
+      items.forEach(item => {
+        const opt = normalizarValor(item.getAttribute('data-opcion'));
+        let coincide = false;
+
+        if (opt === 'cefalica') coincide = val.includes('cefal') || val.includes('cef');
+        else if (opt === 'podalica') coincide = val.includes('podal') || val.includes('pelv') || val.includes('pod');
+        else if (opt === 'der') coincide = val.startsWith('der') || val === 'd';
+        else if (opt === 'izq') coincide = val.startsWith('izq') || val === 'i';
+        else if (opt === 'longit') coincide = val.includes('long');
+        else if (opt === 'transverso') coincide = val.includes('transv');
+        else if (opt === 'oblicua') coincide = val.includes('oblic');
+        else if (opt === 'si') coincide = val === 'si' || val === 'sí' || val === 'true' || val === '1' || val.startsWith('si ');
+        else if (opt === 'no') coincide = val === 'no' || val === 'false' || val === '0' || val.startsWith('no ');
+        else if (opt === 'normal') coincide = val.includes('norm');
+        else if (opt === 'aumentado') coincide = val.includes('aum');
+        else if (opt === 'disminuido') coincide = val.includes('dism');
+        else if (opt === 'anterior') coincide = val.includes('ant');
+        else if (opt === 'posterior') coincide = val.includes('post');
+        else if (opt === 'superior') coincide = val.includes('sup');
+        else if (opt === 'medio') coincide = val.includes('med');
+        else if (opt === 'inferior') coincide = val.includes('inf');
+        else if (['0', '1', '2', '3', 'i', 'ii', 'iii', 'iv'].includes(opt)) {
+          coincide = val.replace(/[^a-z0-9]/g, '') === opt;
+        }
+        else if (opt === 'm') coincide = val === 'm' || val.startsWith('masc');
+        else if (opt === 'f') coincide = val === 'f' || val.startsWith('fem');
+        else coincide = val === opt || val.includes(opt);
+
+        const textoOriginal = item.textContent || '';
+        if (textoOriginal.includes('( )')) {
+          item.textContent = textoOriginal.replace('( )', coincide ? '(X)' : '( )');
+        } else if (['0', '1', '2', '3', 'I', 'II', 'III', 'IV'].includes(item.getAttribute('data-opcion'))) {
+          item.textContent = coincide ? `${item.getAttribute('data-opcion')}(X)` : item.getAttribute('data-opcion');
+        }
+
+        if (coincide) {
+          item.classList.add('opcion-activa');
+        }
+      });
+
+      if (nombreGrupo === 'Sexo') {
+        const cajaM = document.querySelector('[data-caja-sexo="M"]');
+        const cajaF = document.querySelector('[data-caja-sexo="F"]');
+        if (cajaM) cajaM.textContent = (val === 'm' || val.startsWith('masc')) ? 'X' : '';
+        if (cajaF) cajaF.textContent = (val === 'f' || val.startsWith('fem')) ? 'X' : '';
+      }
+    });
   }
 
   window.addEventListener('DOMContentLoaded', () => {
@@ -652,9 +862,7 @@
       }
     });
 
-    if (Object.prototype.hasOwnProperty.call(valoresRecibidos, 'tipodeexamen')) {
-      actualizarTipoExamen(valoresRecibidos['tipodeexamen']);
-    }
+    aplicarMarcasOpciones(valoresRecibidos);
 
     const spanObs = document.getElementById('Observaciones');
     const bloqueObs = document.getElementById('bloque-observaciones');
