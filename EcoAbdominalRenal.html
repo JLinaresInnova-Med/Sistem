@@ -170,11 +170,11 @@
     margin-bottom: 6px;
   }
   .bloque-final .linea {
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .alteraciones-final {
-    margin-top: 8px;
-    margin-bottom: 8px;
+    margin-top: 10px;
+    margin-bottom: 10px;
   }
 
   /* Pie de página inamovible perfectamente equilibrado */
@@ -390,22 +390,33 @@
     const cleanSearch = window.location.search.replace(/^\?+/, '');
     const params = new URLSearchParams(cleanSearch);
 
+    const normalizar = (str) => (str || '').trim().toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[._\s()/:-]+/g, '');
+
+    const allElements = Array.from(document.querySelectorAll('[id]'));
+
     params.forEach((value, key) => {
       const decodedValue = decodeURIComponent(value.replace(/\+/g, ' '));
+      const cleanKey = normalizar(key);
 
-      const cleanKey = key.trim().toLowerCase()
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .replace(/[._\s()/:-]+/g, '');
-
-      const allElements = document.querySelectorAll('[id]');
-      for (let elem of allElements) {
-        const elemIdClean = elem.id.trim().toLowerCase()
-          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-          .replace(/[._\s()/:-]+/g, '');
-
-        if (elemIdClean === cleanKey) {
+      let matched = false;
+      for (const elem of allElements) {
+        if (normalizar(elem.id) === cleanKey) {
           elem.textContent = decodedValue;
+          matched = true;
           break;
+        }
+      }
+
+      if (!matched && cleanKey.startsWith('describiralteraciones')) {
+        const sufijo = cleanKey.replace('describiralteraciones', '');
+        const esOtro = ['h', 'v', 'rd', 'ri', 'sp', 'vejiga', 'devejiga', 'delavejiga'].includes(sufijo);
+        if (!esOtro) {
+          const targetGeneral = document.getElementById('Describir_Alteraciones');
+          if (targetGeneral) {
+            targetGeneral.textContent = decodedValue;
+          }
         }
       }
     });
