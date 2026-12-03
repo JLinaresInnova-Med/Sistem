@@ -258,12 +258,12 @@
         <span class="item">Bordes: <span id="Bordes_H"></span></span>
         <span class="item">Ecogenicidad: <span id="Ecogenicidad"></span></span>
         <span class="item">Patrón: <span id="Patron_H"></span></span>
-        <span class="item">Diámetro V. Porta: <span id="Diametro_v._Porta"></span></span>
+        <span class="item">Diámetro V. Porta: <span id="Diametro_v_Porta"></span></span>
       </div>
       <div class="linea">
         <span class="item">LOE: <span id="Loe_H"></span></span>
         <span class="item">Quistes: <span id="Quistes_H"></span></span>
-        <span class="item">Calcificación: <span id="Calcificación"></span></span>
+        <span class="item">Calcificación: <span id="Calcificacion"></span></span>
         <span class="item">Ascitis: <span id="Ascitis"></span></span>
       </div>
       <div class="alteraciones">Describir Alteraciones: <span id="Describir_Alteraciones_h"></span></div>
@@ -281,8 +281,8 @@
       </div>
       <div class="linea">
         <span class="item">Vías Biliares: <span id="Vias_Biliares"></span></span>
-        <span class="item">Intrahepáticas Calibres: <span id="Intrahepáticas_Calibres"></span></span>
-        <span class="item">Extrahepáticas Calibres: <span id="Extrahepáticas_Calibres"></span></span>
+        <span class="item">Intrahepáticas Calibres: <span id="Intrahepaticas_Calibres"></span></span>
+        <span class="item">Extrahepáticas Calibres: <span id="Extrahepaticas_Calibres"></span></span>
       </div>
       <div class="alteraciones">Describir Alteraciones: <span id="Describir_alteraciones_V"></span></div>
     </div>
@@ -290,8 +290,12 @@
     <!-- PÁNCREAS Y AORTA -->
     <div class="seccion">
       <div class="linea">
-        <span class="item">Pancreas Tamaño: <span id="Pancreas_Tamaño"></span></span>
-        <span class="item">Páncreas: Contornos: <span id="Pancreas_Contornos"></span></span>
+        <span class="item">Páncreas: Tamaño: <span id="Pancreas_Tamaño"></span></span>
+        <span class="item">Contornos: <span id="Pancreas_Contornos"></span></span>
+        <span class="item">Patrón: <span id="Patron_P"></span></span>
+      </div>
+      <div class="linea">
+        <span class="item">Bazo: Diámetro: <span id="Bazo_Diametro"></span></span>
       </div>
       <div class="linea">
         <span class="item">Aorta: Ectasia: <span id="Ectasia"></span></span>
@@ -303,9 +307,9 @@
     <div class="seccion">
       <div class="linea">
         <span class="item">Riñón Derecho: Tamaño: <span id="Rinon_Derecho_Tamaño"></span></span>
-        <span class="item">A: <span id="A"></span></span>
-        <span class="item">L: <span id="L"></span></span>
-        <span class="item">P: <span id="P"></span></span>
+        <span class="item">A: <span id="A_RD"></span></span>
+        <span class="item">L: <span id="L_RD"></span></span>
+        <span class="item">P: <span id="P_RD"></span></span>
         <span class="item">Posición Normal: <span id="Posicion_Normal_RD"></span></span>
       </div>
       <div class="linea">
@@ -360,13 +364,13 @@
         <span class="item">Litiasis: <span id="Litiasis_75"></span></span>
         <span class="item">Ureterocele: <span id="Ureterocele"></span></span>
       </div>
+      <div class="alteraciones">Describir alteraciones de la vejiga: <span id="Describir_alteraciones_de_vejiga"></span></div>
     </div>
 
     <!-- DIAGNÓSTICO, ALTERACIONES Y RECOMENDACIONES -->
     <div class="bloque-final">
       <div class="linea">Diagnóstico: <span id="Diagnostico"></span></div>
-      <div class="linea alteraciones-final">Alteraciones: <span id="Describir_alteraciones_de_vejiga"></span></div>
-      <div class="linea alteraciones-final">Describir alteraciones: <span id="Describir_Alteraciones"></span></div>
+      <div class="linea alteraciones-final">Alteraciones: <span id="Describir_alteraciones"></span></div>
       <div class="linea">Recomendaciones: <span id="Recomendaciones"></span></div>
     </div>
   </div>
@@ -387,36 +391,29 @@
 
 <script>
   window.addEventListener('DOMContentLoaded', () => {
+    // Limpiamos la URL de signos de interrogación múltiples al inicio
     const cleanSearch = window.location.search.replace(/^\?+/, '');
     const params = new URLSearchParams(cleanSearch);
 
-    const normalizar = (str) => (str || '').trim().toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[._\s()/:-]+/g, '');
-
-    const allElements = Array.from(document.querySelectorAll('[id]'));
-
     params.forEach((value, key) => {
-      const decodedValue = decodeURIComponent(value.replace(/\+/g, ' '));
-      const cleanKey = normalizar(key);
+      // URLSearchParams ya decodifica automáticamente los valores.
+      const decodedValue = value;
 
-      let matched = false;
-      for (const elem of allElements) {
-        if (normalizar(elem.id) === cleanKey) {
+      // Normalizamos tildes, espacios, guiones bajos y signos de puntuación.
+      const cleanKey = key.trim().toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]/g, '');
+
+      // Buscamos el elemento HTML correspondiente comparando su ID también limpio
+      const allElements = document.querySelectorAll('[id]');
+      for (let elem of allElements) {
+        const elemIdClean = elem.id.trim().toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]/g, '');
+
+        if (elemIdClean === cleanKey) {
           elem.textContent = decodedValue;
-          matched = true;
           break;
-        }
-      }
-
-      if (!matched && cleanKey.startsWith('describiralteraciones')) {
-        const sufijo = cleanKey.replace('describiralteraciones', '');
-        const esOtro = ['h', 'v', 'rd', 'ri', 'sp', 'vejiga', 'devejiga', 'delavejiga'].includes(sufijo);
-        if (!esOtro) {
-          const targetGeneral = document.getElementById('Describir_Alteraciones');
-          if (targetGeneral) {
-            targetGeneral.textContent = decodedValue;
-          }
         }
       }
     });
